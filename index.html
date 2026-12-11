@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>America’s Timeline — National Historical Archive & Exhibition</title>
+<meta name="description" content="A comprehensive museum exhibition of American history: colonial foundations, the Constitution, civil war, civil rights, a 50-state atlas, migration waves, and the transatlantic slave trade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  box-sizing:border-box;
+  --bg:#f6f1e8;
+  --bg-texture:radial-gradient(circle at 50% 0%, rgba(200,180,150,0.18), transparent 75%),
+              linear-gradient(180deg, #f8f4ec 0%, #f3eee3 100%);
+  --fg:#211d1a;
+  --mut:#675f56;
+  --card:#fcfaf5;
+  --card2:#ede4d3;
+  --line:#d8ccb8;
+  --line-light:#e9dfd0;
+  --gold:#a67c38;
+  --gold-glow:rgba(166,124,56,0.22);
+  --wine:#7a242c;
+  --navy:#1b385a;
+  --forest:#234a3e;
+  --sepia:#6a4223;
+  --e0:#6a4223;--e1:#1b385a;--e2:#234a3e;--e3:#8c4c1a;--e4:#7a242c;--e5:#4a346e;
+  --shadow:0 18px 45px rgba(33,29,26,0.08);
+  --shadow-sm:0 6px 18px rgba(33,29,26,0.05);
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#141210;
+  --bg-texture:radial-gradient(circle at 50% 0%, rgba(70,55,40,0.15), transparent 75%),
+              linear-gradient(180deg, #181512 0%, #11100e 100%);
+  --fg:#f2ece2;
+  --mut:#a49b8e;
+  --card:#1c1916;
+  --card2:#26221d;
+  --line:#3a342b;
+  --line-light:#2b2620;
+  --gold:#c99e52;
+  --gold-glow:rgba(201,158,82,0.28);
+  --wine:#b84f59;
+  --navy:#6b95c9;
+  --forest:#4fa38c;
+  --sepia:#bf8252;
+  --e0:#bf8252;--e1:#6b95c9;--e2:#4fa38c;--e3:#c7793d;--e4:#b84f59;--e5:#987ac7;
+  --shadow:0 22px 55px rgba(0,0,0,0.65);
+  --shadow-sm:0 8px 22px rgba(0,0,0,0.45);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  background-image:var(--bg-texture);
+  color:var(--fg);
+  font:16px/1.65 "Plus Jakarta Sans",system-ui,sans-serif;
+  overflow-x:hidden;
+  transition:background .4s ease, color .3s ease;
+}
+
+/* Classical Topbar */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  padding:12px 28px;
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+}
+.brand{
+  font:700 20px/1 "Cinzel",Georgia,serif;
+  letter-spacing:.04em;
+  text-decoration:none;
+  color:var(--fg);
+  display:flex;align-items:center;gap:12px;
+  margin-right:auto;
+}
+.brand-seal{
+  font-size:10.5px;
+  font-family:"Plus Jakarta Sans",sans-serif;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  color:var(--gold);
+  border:1px solid var(--gold);
+  padding:3px 8px;
+  border-radius:3px;
+  background:color-mix(in srgb, var(--gold) 6%, transparent);
+}
+.topnav{display:flex;gap:10px;flex-wrap:wrap}
+.nav-link,.theme-btn{
+  font:600 12.5px/1 "Plus Jakarta Sans",sans-serif;
+  letter-spacing:.03em;
+  color:var(--fg);
+  text-decoration:none;
+  border:1px solid var(--line);
+  border-radius:4px;
+  padding:8px 14px;
+  background:var(--card);
+  cursor:pointer;
+  transition:all .2s ease;
+}
+.nav-link:hover,.theme-btn:hover{
+  border-color:var(--gold);
+  background:var(--card2);
+  color:var(--gold);
+}
+
+/* Hero Pavilion */
+header{
+  max-width:1220px;
+  margin:0 auto;
+  padding:52px 24px 20px;
+  text-align:left;
+}
+.curatorial-label{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font:700 11px/1 "Plus Jakarta Sans",sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.18em;
+  color:var(--wine);
+  margin-bottom:14px;
+}
+.curatorial-label::before{content:"";width:22px;height:1px;background:var(--wine)}
+h1{
+  font:500 clamp(36px,5.5vw,62px)/1.08 "Newsreader",Georgia,serif;
+  margin:0;
+  letter-spacing:-.025em;
+  color:var(--fg);
+}
+.epigraph{
+  font:italic 20px/1.5 "Newsreader",Georgia,serif;
+  color:var(--mut);
+  margin:18px 0 10px;
+  max-width:85ch;
+  border-left:3px solid var(--gold);
+  padding-left:18px;
+}
+.about p{
+  margin:10px 0 0;
+  font-size:16.5px;
+  line-height:1.7;
+  color:var(--mut);
+  max-width:78ch;
+}
+
+/* Featured Spotlight */
+.spotlight{
+  margin:32px 0 0;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:5px solid var(--gold);
+  border-radius:8px;
+  padding:22px 28px;
+  display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;
+  box-shadow:var(--shadow-sm);
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.spotlight:hover{box-shadow:var(--shadow)}
+.spotlight-info{flex:1 1 360px}
+.spotlight-badge{
+  font:700 10.5px "Plus Jakarta Sans",sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  color:var(--gold);
+}
+.spotlight-title{
+  font:500 21px/1.3 "Newsreader",Georgia,serif;
+  margin:5px 0 4px;
+}
+.spotlight-sub{font-size:14px;color:var(--mut);line-height:1.55}
+.spotlight-actions{display:flex;gap:10px}
+.btn-classic{
+  font:600 12.5px "Plus Jakarta Sans",sans-serif;
+  background:var(--fg);
+  color:var(--bg);
+  border:1px solid var(--fg);
+  border-radius:4px;
+  padding:10px 18px;
+  cursor:pointer;
+  transition:all .18s ease;
+}
+.btn-classic:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn-outline{
+  font:600 12.5px "Plus Jakarta Sans",sans-serif;
+  background:var(--card);
+  color:var(--fg);
+  border:1px solid var(--line);
+  border-radius:4px;
+  padding:10px 16px;
+  cursor:pointer;
+  transition:all .18s ease;
+}
+.btn-outline:hover{border-color:var(--fg);background:var(--card2)}
+
+/* Layout Shell */
+.wrap{max-width:1220px;margin:0 auto;padding:0 24px}
+.sec-head{
+  margin:68px 0 0;
+  padding-top:32px;
+  border-top:1px solid var(--line);
+  scroll-margin-top:76px;
+}
+.sec-kicker{
+  font:700 11px/1 "Plus Jakarta Sans",sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.16em;
+  color:var(--gold);
+}
+.sec-title{
+  font:500 clamp(28px,3.8vw,42px)/1.15 "Newsreader",Georgia,serif;
+  margin:6px 0 0;
+}
+.sec-desc{
+  margin:10px 0 0;
+  color:var(--mut);
+  max-width:76ch;
+  font-size:15.5px;
+  line-height:1.68;
+}
+
+/* Timeline Filtering & Navigation */
+.controls{
+  display:flex;gap:12px;align-items:center;margin:28px 0 12px;flex-wrap:wrap;
+}
+.search-input-wrap{
+  flex:1 1 260px;position:relative;
+}
+.search-input-wrap input{
+  width:100%;
+  padding:10px 16px 10px 36px;
+  border-radius:5px;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--fg);
+  font:14px "Plus Jakarta Sans",sans-serif;
+  transition:border-color .15s ease;
+}
+.search-input-wrap input:focus{
+  outline:none;
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px var(--gold-glow);
+}
+.search-input-wrap svg{
+  position:absolute;left:11px;top:50%;transform:translateY(-50%);
+  width:16px;height:16px;fill:var(--mut);
+}
+.era-jumps{display:flex;gap:6px;flex-wrap:wrap}
+.ejump{
+  font:600 12px "Plus Jakarta Sans",sans-serif;
+  padding:7px 12px;
+  border-radius:4px;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--fg);
+  cursor:pointer;
+  transition:all .14s ease;
+}
+.ejump:hover{border-color:var(--gold);background:var(--card2);color:var(--gold)}
+
+.filters-bar{
+  display:flex;gap:8px;align-items:center;padding:8px 0 16px;flex-wrap:wrap;
+}
+.chip{
+  font:600 12.5px "Plus Jakarta Sans",sans-serif;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--fg);
+  border-radius:4px;
+  padding:6px 14px;
+  cursor:pointer;
+  transition:all .14s ease;
+}
+.chip[aria-pressed="true"]{
+  background:var(--fg);color:var(--bg);border-color:var(--fg);
+}
+.track-nav{margin-left:auto;display:flex;gap:6px}
+.nav-scroll-btn{
+  font:600 12.5px "Plus Jakarta Sans",sans-serif;
+  background:var(--card);
+  border:1px solid var(--line);
+  color:var(--fg);
+  border-radius:4px;
+  padding:6px 13px;
+  cursor:pointer;
+  transition:all .14s ease;
+}
+.nav-scroll-btn:hover{border-color:var(--fg);background:var(--card2)}
+
+/* Horizontal Track */
+#sc{
+  height:440px;
+  overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:thin;
+  scrollbar-color:var(--line) var(--card);
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:8px;
+  box-shadow:var(--shadow-sm);
+  position:relative;
+}
+#track{
+  display:flex;height:100%;min-height:400px;
+  padding:0 40px;width:max-content;align-items:stretch;
+}
+.item{
+  --c:var(--navy);
+  flex:0 0 170px;
+  display:grid;grid-template-rows:1fr auto auto 1fr;
+  justify-items:center;
+  background:none;border:0;color:inherit;font:inherit;
+  cursor:pointer;padding:0;outline:none;
+}
+.mid{
+  grid-row:2;position:relative;width:100%;height:68px;
+  display:flex;justify-content:center;align-items:center;
+}
+.mid::before{
+  content:"";position:absolute;left:0;right:0;top:50%;height:1px;
+  background:var(--line);
+}
+.dot{
+  position:relative;width:48px;height:48px;border-radius:50%;
+  background:var(--card);
+  border:2px solid var(--c);
+  color:var(--c);
+  display:grid;place-items:center;
+  font-size:20px;
+  transition:all .2s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 3px 10px rgba(0,0,0,0.06);
+}
+.item:hover .dot,.item:focus-visible .dot,.item.on .dot{
+  transform:scale(1.22);
+  background:var(--c);
+  color:#fff;
+  box-shadow:0 8px 24px rgba(0,0,0,0.22);
+}
+.t-conflict .dot{border-radius:6px}
+.t-rights .dot{border-radius:50% 50% 4px 4px}
+.t-culture .dot{border-radius:8px 50% 8px 50%}
+.yr{grid-row:3;font:700 13.5px "Plus Jakarta Sans",sans-serif;color:var(--c);margin-top:4px}
+.lbl{font:500 13px/1.3 "Newsreader",Georgia,serif;text-align:center;padding:8px 10px;max-width:150px}
+.up .lbl{grid-row:1;align-self:end}
+.down .lbl{grid-row:4;align-self:start}
+.era-sep{
+  --c:var(--navy);
+  flex:0 0 60px;
+  writing-mode:vertical-rl;transform:rotate(180deg);
+  align-self:center;white-space:nowrap;text-align:center;
+  font:600 15px "Cinzel",Georgia,serif;
+  letter-spacing:.08em;
+  color:var(--c);
+  padding:0 12px;
+  border-right:2px solid var(--c);
+  margin:0 12px;
+}
+
+.legend{
+  display:flex;gap:20px;flex-wrap:wrap;margin:16px 0 0;
+  font-size:12.5px;color:var(--mut);align-items:center;
+}
+.legend-item{display:inline-flex;align-items:center;gap:6px}
+.legend-symbol{display:inline-block;width:11px;height:11px;border:1px solid var(--mut)}
+
+/* State Atlas Layout */
+.atlas-grid{
+  display:grid;grid-template-columns:1.35fr 1fr;gap:24px;margin-top:22px;align-items:start;
+}
+@media (max-width:960px){.atlas-grid{grid-template-columns:1fr}}
+.map-shelf{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:24px;
+  box-shadow:var(--shadow-sm);
+}
+#grid{
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  grid-template-rows:repeat(8,minmax(0,1fr));
+  gap:5px;
+  max-width:680px;
+  margin:0 auto;
+}
+.st{
+  --c:var(--navy);
+  aspect-ratio:1;
+  border:1px solid rgba(255,255,255,0.25);
+  border-radius:4px;
+  background:var(--c);
+  color:#fff;
+  font:700 clamp(10.5px,1.3vw,13.5px) "Plus Jakarta Sans",sans-serif;
+  cursor:pointer;
+  padding:0;
+  transition:transform .14s ease, box-shadow .14s ease, outline .14s ease;
+}
+.st:hover,.st.on{
+  transform:scale(1.18);z-index:2;
+  box-shadow:0 8px 18px rgba(0,0,0,0.3);
+  outline:2px solid var(--gold);
+}
+:root[data-theme="dark"] .st{color:#121110}
+
+.st-legend{
+  display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:20px 0 0;
+  font-size:12px;color:var(--mut);
+}
+.st-legend i{
+  display:inline-block;width:11px;height:11px;border-radius:2px;
+  margin-right:5px;background:var(--c);vertical-align:middle;
+}
+
+.state-detail-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-top:4px solid var(--gold);
+  border-radius:8px;
+  padding:24px;
+  box-shadow:var(--shadow-sm);
+}
+.state-detail-card h3{
+  font:500 32px/1.1 "Newsreader",Georgia,serif;
+  margin:0 0 4px;
+}
+.st-meta{
+  font-size:13px;color:var(--gold);font-weight:600;margin-bottom:14px;
+}
+.st-thumb{
+  width:100%;height:185px;object-fit:cover;
+  border-radius:4px;border:1px solid var(--line);margin-bottom:14px;
+  background:var(--card2);
+}
+.st-sec-label{
+  font:700 11px "Plus Jakarta Sans",sans-serif;
+  text-transform:uppercase;letter-spacing:.12em;
+  color:var(--mut);margin:12px 0 4px;
+}
+.st-desc{
+  font-size:14.5px;line-height:1.62;margin:0 0 10px;
+}
+
+/* Peopling Cards */
+.migration-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:22px;margin-top:24px;
+}
+.mig-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:8px;
+  overflow:hidden;
+  box-shadow:var(--shadow-sm);
+  display:flex;flex-direction:column;
+  cursor:pointer;
+  transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.mig-card:hover{
+  transform:translateY(-3px);
+  box-shadow:var(--shadow);
+  border-color:var(--gold);
+}
+.mig-img{
+  width:100%;height:175px;object-fit:cover;
+  border-bottom:1px solid var(--line);
+}
+.mig-body{padding:22px;flex:1;display:flex;flex-direction:column}
+.mig-era{
+  font:700 11px "Plus Jakarta Sans",sans-serif;
+  text-transform:uppercase;letter-spacing:.14em;
+  color:var(--c,var(--wine));
+}
+.mig-body h3{
+  font:500 23px/1.2 "Newsreader",Georgia,serif;
+  margin:6px 0 8px;
+}
+.mig-body p{
+  margin:0 0 14px;font-size:14.5px;color:var(--mut);line-height:1.6;flex:1;
+}
+.mig-impact-box{
+  font-size:13px;line-height:1.55;color:var(--fg);
+  margin-bottom:14px;background:var(--card2);
+  padding:10px 14px;border-radius:4px;border-left:3px solid var(--c);
+}
+.mig-btn{
+  font:600 12.5px "Plus Jakarta Sans",sans-serif;
+  color:var(--fg);text-decoration:underline;text-underline-offset:3px;
+}
+
+/* Transatlantic Slave Trade Section */
+.slave-section{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:8px;padding:26px;margin-top:22px;box-shadow:var(--shadow-sm);
+}
+.atlantic-map-container{
+  position:relative;background:var(--card2);
+  border-radius:6px;border:1px solid var(--line);overflow:hidden;
+}
+.atlantic-svg{width:100%;height:auto;max-height:440px;display:block}
+.route-line{
+  fill:none;stroke-linecap:round;stroke-dasharray:6,4;
+  animation:flowRoute 35s linear infinite;cursor:pointer;
+  transition:stroke-width .18s ease, opacity .18s ease;
+}
+.route-line:hover{stroke-width:8;opacity:1}
+@keyframes flowRoute{to{stroke-dashoffset:-200}}
+.port-dot{cursor:pointer;transition:transform .18s ease}
+.port-dot:hover{transform:scale(1.4)}
+
+.nations-nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 14px}
+.nat-btn{
+  font:600 12.5px "Plus Jakarta Sans",sans-serif;
+  padding:8px 16px;border-radius:4px;border:1px solid var(--line);
+  background:var(--card2);color:var(--fg);cursor:pointer;
+  transition:all .14s ease;
+}
+.nat-btn.active,.nat-btn:hover{
+  background:var(--wine);color:#fff;border-color:var(--wine);
+}
+.nat-display{
+  background:var(--card2);border:1px solid var(--line);
+  border-left:4px solid var(--wine);border-radius:6px;padding:22px;
+}
+.nat-display h3{font:500 25px/1.2 "Newsreader",Georgia,serif;margin:0 0 6px}
+.nat-stat-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:14px 0 16px;
+}
+.nat-stat{
+  background:var(--card);padding:10px 14px;border-radius:4px;border:1px solid var(--line);
+}
+.nat-stat span{display:block;font:700 10.5px "Plus Jakarta Sans",sans-serif;text-transform:uppercase;color:var(--mut)}
+.nat-stat strong{font-size:18px;color:var(--wine);font-family:"Cinzel",serif}
+
+/* Slide-out Exhibition Reading Drawer */
+#backdrop{
+  position:fixed;inset:0;background:rgba(18,16,14,0.68);
+  backdrop-filter:blur(3px);z-index:70;opacity:0;pointer-events:none;
+  transition:opacity .25s ease;
+}
+#backdrop.show{opacity:1;pointer-events:auto}
+#drawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(620px,100vw);
+  background:var(--card);color:var(--fg);z-index:80;
+  border-left:1px solid var(--line);box-shadow:var(--shadow);
+  transform:translateX(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);
+  display:flex;flex-direction:column;
+}
+#drawer.show{transform:translateX(0)}
+.drawer-hdr{
+  padding:22px 28px;border-bottom:1px solid var(--line);
+  border-top:5px solid var(--dc,var(--gold));
+  background:var(--card2);display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
+}
+.drawer-hdr h2{font:500 28px/1.18 "Newsreader",Georgia,serif;margin:0}
+.drawer-kicker{
+  font:700 11px "Plus Jakarta Sans",sans-serif;text-transform:uppercase;
+  letter-spacing:.14em;color:var(--dc,var(--gold));margin-bottom:2px;
+}
+.drawer-close{
+  background:var(--card);border:1px solid var(--line);color:var(--fg);
+  width:36px;height:36px;border-radius:4px;font-size:18px;cursor:pointer;
+  display:grid;place-items:center;flex-shrink:0;transition:all .15s ease;
+}
+.drawer-close:hover{border-color:var(--fg);background:var(--card2)}
+.drawer-cnt{padding:24px 28px 48px;overflow-y:auto;flex:1}
+
+.drawer-img-frame{
+  border:1px solid var(--line);border-radius:4px;overflow:hidden;
+  margin-bottom:20px;background:var(--card2);
+}
+.drawer-img{width:100%;max-height:260px;object-fit:cover;display:block}
+.drawer-caption{
+  font:italic 12.5px/1.4 "Newsreader",Georgia,serif;
+  color:var(--mut);padding:8px 12px;border-top:1px solid var(--line);
+}
+
+/* Sensory "In The Moment" Capsule */
+.sensory-capsule{
+  background:var(--card2);border:1px solid var(--line);
+  border-left:3px solid var(--dc,var(--gold));
+  border-radius:4px;padding:16px 18px;margin-bottom:22px;
+}
+.sensory-title{
+  font:700 11px "Plus Jakarta Sans",sans-serif;
+  text-transform:uppercase;letter-spacing:.12em;
+  color:var(--dc,var(--gold));display:flex;align-items:center;gap:6px;margin-bottom:6px;
+}
+.sensory-capsule p{
+  margin:0;font:italic 15.5px/1.62 "Newsreader",Georgia,serif;color:var(--fg);
+}
+
+/* Simulated Audio Player */
+.audio-artifact{
+  background:var(--card2);border:1px solid var(--line);
+  border-radius:4px;padding:12px 16px;margin-bottom:22px;
+  display:flex;align-items:center;gap:14px;
+}
+.audio-btn{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--dc,var(--gold));color:#fff;border:0;
+  cursor:pointer;display:grid;place-items:center;font-size:16px;flex-shrink:0;
+  transition:opacity .15s ease;
+}
+.audio-btn:hover{opacity:.9}
+.audio-info{flex:1}
+.audio-title{font:600 13px "Plus Jakarta Sans",sans-serif;margin-bottom:2px}
+.audio-meta{font-size:11.5px;color:var(--mut)}
+
+.quote-panel{
+  background:var(--card2);border-left:3px solid var(--gold);
+  padding:16px 20px;border-radius:0 4px 4px 0;
+  font:italic 16.5px/1.58 "Newsreader",Georgia,serif;margin:20px 0;
+}
+.quote-panel cite{
+  display:block;font:600 12px "Plus Jakarta Sans",sans-serif;
+  font-style:normal;color:var(--mut);margin-top:8px;
+}
+
+.d-data-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0;
+}
+.d-data-item{
+  background:var(--card2);padding:12px 14px;border-radius:4px;border:1px solid var(--line);
+}
+.d-data-item span{
+  display:block;font:700 10.5px "Plus Jakarta Sans",sans-serif;text-transform:uppercase;color:var(--mut);
+}
+.d-data-item strong{font-size:14.5px}
+
+.cursor-tip{
+  position:fixed;left:0;top:0;z-index:90;
+  background:var(--fg);color:var(--bg);font-size:12px;font-weight:600;
+  padding:6px 12px;border-radius:4px;pointer-events:none;
+  opacity:0;transition:opacity .1s ease;box-shadow:0 6px 18px rgba(0,0,0,0.22);max-width:280px;
+}
+.cursor-tip.show{opacity:1}
+
+footer{
+  max-width:1220px;margin:68px auto 0;padding:32px 24px 48px;
+  border-top:1px solid var(--line);color:var(--mut);font-size:13.5px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;
+}
+footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Exhibition Galleries Navigation">
+  <a href="#" class="brand">America’s Timeline <span class="brand-seal">National Archive</span></a>
+  <div class="topnav">
+    <a href="#timeline" class="nav-link">I. Timeline</a>
+    <a href="#map" class="nav-link">II. 50 States Atlas</a>
+    <a href="#peopling" class="nav-link">III. Peopling of America</a>
+    <a href="#slavetrade" class="nav-link">IV. Transatlantic Slave Trade</a>
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle exhibition gallery lighting">Gallery Lighting</button>
+  </div>
+</nav>
+
+<header>
+  <div class="curatorial-label">Exhibition Room • Historical Retrospective</div>
+  <h1>America’s Timeline</h1>
+  <div class="epigraph">
+    "History is not the past; it is the present. We carry our history with us. We are our history." — James Baldwin
+  </div>
+  <div class="about">
+    <p>A living educational archive documenting the foundational ideals, violent convulsions, human displacements, legal watersheds, and grassroots rebellions that forged the American republic. Explore primary source imagery, eyewitness accounts, territorial origins, and Atlantic trade routes.</p>
+  </div>
+
+  <div class="spotlight" id="spotlightBanner">
+    <div class="spotlight-info">
+      <div class="spotlight-badge">Curatorial Spotlight</div>
+      <div class="spotlight-title" id="spText">July 2, 1863: The Bloodiest Pivot at Gettysburg</div>
+      <div class="spotlight-sub" id="spSub">Over three sweltering days in Pennsylvania, the survival of the democratic experiment hung upon Cemetery Ridge and Little Round Top.</div>
+    </div>
+    <div class="spotlight-actions">
+      <button class="btn-classic" id="spBtn">Examine Artifact</button>
+      <button class="btn-outline" id="spRandom">Shuffle Spotlight</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- SECTION I: THE INTERACTIVE TIMELINE -->
+  <section class="sec-head" id="timeline">
+    <div class="sec-kicker">Gallery Room I</div>
+    <h2 class="sec-title">Chronicles of the Republic</h2>
+    <p class="sec-desc">Navigate foundational wars, constitutional crossroads, civil rights breakthroughs, and cultural transformations. Select any timeline node to inspect archival photography, eyewitness sensory records, and primary sources.</p>
+
+    <div class="controls">
+      <div class="search-input-wrap">
+        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <input type="text" id="q" placeholder="Filter by event, leader, act, or year (e.g., '1863', 'Lincoln', 'Rights')..." aria-label="Search Timeline Events">
+      </div>
+      <div class="era-jumps" id="eraJumps">
+        <button class="ejump" data-era="0">Colonial (Pre-1775)</button>
+        <button class="ejump" data-era="1">Founding (1775–1815)</button>
+        <button class="ejump" data-era="2">Civil War (1816–1877)</button>
+        <button class="ejump" data-era="3">Gilded Age (1878–1913)</button>
+        <button class="ejump" data-era="4">World Wars & Cold War (1914–1990)</button>
+        <button class="ejump" data-era="5">Modern Era (1991–Present)</button>
+      </div>
+    </div>
+
+    <div class="filters-bar">
+      <button class="chip" data-cat="all" aria-pressed="true">All Records (22)</button>
+      <button class="chip" data-cat="conflict" aria-pressed="false">Wars & Armed Conflicts</button>
+      <button class="chip" data-cat="moment" aria-pressed="false">Historic Moments</button>
+      <button class="chip" data-cat="rights" aria-pressed="false">Civil Rights & Law</button>
+      <button class="chip" data-cat="culture" aria-pressed="false">Culture & Society</button>
+      <div class="track-nav">
+        <button class="nav-scroll-btn" id="prevTrack" title="Scroll Left">← Earlier</button>
+        <button class="nav-scroll-btn" id="nextTrack" title="Scroll Right">Later →</button>
+      </div>
+    </div>
+
+    <div id="sc" tabindex="0" role="region" aria-label="Interactive timeline scrollway">
+      <div id="track"></div>
+    </div>
+
+    <div class="legend">
+      <span><strong>Classification:</strong></span>
+      <span class="legend-item"><span class="legend-symbol" style="border-radius:50%"></span> Circle: Milestone</span>
+      <span class="legend-item"><span class="legend-symbol" style="border-radius:2px"></span> Square: Military Conflict</span>
+      <span class="legend-item"><span class="legend-symbol" style="border-radius:50% 50% 2px 2px"></span> Arch: Civil Rights</span>
+      <span class="legend-item"><span class="legend-symbol" style="border-radius:4px 50%"></span> Leaf: Cultural Shift</span>
+      <span style="margin-left:auto;font-style:italic">Click any node for primary sources & recordings</span>
+    </div>
+  </section>
+
+  <!-- SECTION II: THE 50 STATES ATLAS -->
+  <section class="sec-head" id="map">
+    <div class="sec-kicker">Gallery Room II</div>
+    <h2 class="sec-title">Atlas of the 50 States</h2>
+    <p class="sec-desc">A geographic cartogram of the American Union. Click any state tile to examine its indigenous origins, admission date, capital, cultural trajectory, and defining historical flashpoints.</p>
+
+    <div class="atlas-grid">
+      <div class="map-shelf">
+        <div id="grid" role="grid" aria-label="Cartogram grid of the 50 states"></div>
+        <div class="st-legend">
+          <span><i style="--c:var(--e1)"></i> 1787–1815: Original 18</span>
+          <span><i style="--c:var(--e2)"></i> 1816–1861: Expansion</span>
+          <span><i style="--c:var(--e3)"></i> 1862–1896: Reconstruction/West</span>
+          <span><i style="--c:var(--e4)"></i> 1898–1912: Southwest</span>
+          <span><i style="--c:var(--e5)"></i> 1959: Non-Contiguous</span>
+        </div>
+      </div>
+
+      <div class="state-detail-card" id="stateInspector">
+        <h3 id="stName">Delaware</h3>
+        <div class="st-meta" id="stMeta">The First State • Admitted Dec 7, 1787 • Capital: Dover</div>
+        <img id="stImg" class="st-thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Delaware_River_from_Washington_Crossing_Historic_Park.jpg/800px-Delaware_River_from_Washington_Crossing_Historic_Park.jpg" alt="Delaware Landscape" loading="lazy">
+        <div class="st-sec-label">Historical Origins & Treaty Context</div>
+        <p class="st-desc" id="stOrigin">Originally Lenape territory, colonized by Sweden and the Dutch before English Duke of York control. Delaware was the very first state to ratify the U.S. Constitution in 1787.</p>
+        <div class="st-sec-label">Demographic, Economic & Cultural Evolution</div>
+        <p class="st-desc" id="stCulture">A border state with divided Civil War loyalties that retained slavery until the 13th Amendment. In the 20th century, it transformed into an industrial chemical and corporate finance capital.</p>
+        <div class="st-sec-label">Flashpoints & Milestones</div>
+        <p class="st-desc" id="stFlashpoint"><em>Gebhart v. Belton (1952)</em> originated here, challenging segregated schools and directly rolling into the Supreme Court's landmark <em>Brown v. Board of Education</em> decision.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION III: HOW AMERICA WAS PEOPLED -->
+  <section class="sec-head" id="peopling">
+    <div class="sec-kicker">Gallery Room III</div>
+    <h2 class="sec-title">How America Was Peopled</h2>
+    <p class="sec-desc">The nation's population is the consequence of overlapping continental and global migrations: sovereign indigenous civilizations, European colonial arrivals, millions forced across the Atlantic, and global waves fleeing persecution or seeking labor opportunities.</p>
+
+    <div class="migration-grid" id="migrationGrid"></div>
+  </section>
+
+  <!-- SECTION IV: TRANSATLANTIC SLAVE TRADE -->
+  <section class="sec-head" id="slavetrade">
+    <div class="sec-kicker">Gallery Room IV</div>
+    <h2 class="sec-title">The Transatlantic Slave Trade (1501–1867)</h2>
+    <p class="sec-desc">Over 12.5 million captive Africans were forced onto European slave ships; an estimated 10.7 million survived the horrific Middle Passage. This interactive Atlantic map visualizes oceanic routes, major departure points, and receiving nations.</p>
+
+    <div class="slave-section">
+      <div class="atlantic-map-container">
+        <svg class="atlantic-svg" viewBox="0 0 1000 500" aria-label="Atlantic slave trade navigation map">
+          <defs>
+            <linearGradient id="oceanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="var(--card2)"/>
+              <stop offset="100%" stop-color="var(--card)"/>
+            </linearGradient>
+          </defs>
+          <rect width="1000" height="500" fill="url(#oceanGrad)"/>
+
+          <!-- Simplified Continent Outlines -->
+          <path d="M 120 40 Q 220 50 260 110 Q 300 150 240 230 Q 180 240 140 200 Z" fill="var(--line)" opacity="0.6"/>
+          <path d="M 160 220 Q 240 220 230 260 Q 180 290 140 260 Z" fill="var(--line)" opacity="0.6"/>
+          <path d="M 230 270 Q 340 300 320 420 Q 250 490 200 420 Q 190 320 230 270 Z" fill="var(--line)" opacity="0.6"/>
+          <path d="M 480 40 Q 560 30 560 90 Q 510 120 480 80 Z" fill="var(--line)" opacity="0.6"/>
+          <path d="M 460 140 Q 640 140 600 280 Q 560 440 480 460 Q 420 310 440 220 Q 400 220 460 140 Z" fill="var(--line)" opacity="0.6"/>
+
+          <!-- Trade Wind Routes -->
+          <path class="route-line" data-route="caribbean" d="M 460 230 Q 320 220 220 235" stroke="var(--wine)" stroke-width="4.5"/>
+          <path class="route-line" data-route="na" d="M 460 220 Q 340 160 230 150" stroke="var(--navy)" stroke-width="3"/>
+          <path class="route-line" data-route="brazil" d="M 520 320 Q 400 330 310 350" stroke="var(--sepia)" stroke-width="6"/>
+          <path class="route-line" data-route="outward" d="M 500 80 Q 480 140 470 210" stroke="var(--gold)" stroke-width="2.5"/>
+
+          <!-- Port Markers -->
+          <circle class="port-dot" cx="225" cy="155" r="6" fill="var(--wine)" data-port="Charleston, South Carolina" data-info="Over 40% of enslaved people arriving in mainland North America landed through Sullivan's Island and Charleston harbor."/>
+          <text x="215" y="145" font-size="10.5" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" fill="var(--fg)" text-anchor="end">Charleston</text>
+
+          <circle class="port-dot" cx="210" cy="235" r="7" fill="var(--wine)" data-port="Caribbean (Sugar Colonies)" data-info="Jamaica, Barbados, and Saint-Domingue (Haiti). Millions arrived to fuel brutal sugar monocultures; life expectancy was often under 7 years."/>
+          <text x="200" y="245" font-size="10.5" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" fill="var(--fg)" text-anchor="end">Caribbean</text>
+
+          <circle class="port-dot" cx="305" cy="360" r="8" fill="var(--sepia)" data-port="Salvador da Bahia & Rio de Janeiro" data-info="Brazil received nearly 5 million enslaved Africans (nearly 10x more than North America), fueling massive sugar and coffee plantations."/>
+          <text x="315" y="375" font-size="10.5" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" fill="var(--fg)">Brazil</text>
+
+          <circle class="port-dot" cx="470" cy="225" r="8" fill="var(--gold)" data-port="Elmina Castle & Ouidah" data-info="Fortified dungeons along the Gold Coast and Bight of Benin where captive people were held in dark cellars before boarding."/>
+          <text x="480" y="220" font-size="10.5" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" fill="var(--fg)">Elmina / Ouidah</text>
+
+          <circle class="port-dot" cx="525" cy="325" r="8" fill="var(--gold)" data-port="Luanda & Benguela (Angola)" data-info="The single largest embarkation zone in human history. Almost 5.7 million captives departed from West-Central Africa."/>
+          <text x="535" y="335" font-size="10.5" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" fill="var(--fg)">Luanda (Angola)</text>
+        </svg>
+      </div>
+
+      <div class="nations-nav" id="nationNav">
+        <button class="nat-btn active" data-nat="pt">Portugal & Brazil</button>
+        <button class="nat-btn" data-nat="gb">Great Britain</button>
+        <button class="nat-btn" data-nat="fr">France</button>
+        <button class="nat-btn" data-nat="es">Spain</button>
+        <button class="nat-btn" data-nat="us">United States</button>
+      </div>
+
+      <div class="nat-display" id="nationPanel">
+        <h3 id="natTitle">Portugal & Brazil</h3>
+        <div class="nat-stat-grid" id="natStats">
+          <div class="nat-stat"><span>Captives Embarked</span><strong id="natEmb">5,848,000</strong></div>
+          <div class="nat-stat"><span>Disembarked in Americas</span><strong id="natDis">5,096,000</strong></div>
+          <div class="nat-stat"><span>Share of Total Trade</span><strong id="natShare">46.7%</strong></div>
+          <div class="nat-stat"><span>Legal Abolition</span><strong id="natAbol">1888 (Lei Áurea)</strong></div>
+        </div>
+        <p id="natText">Portuguese mariners initiated the transatlantic trade in the early 1500s. Operating heavily out of Luanda and Benguela, Portuguese and Brazilian-flagged vessels supplied the immense sugar and coffee plantations of Brazil. Brazil was the last nation in the Western Hemisphere to abolish slavery in 1888.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- SLIDE-OUT DETAIL DRAWER -->
+<div id="backdrop"></div>
+<aside id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+  <div class="drawer-hdr">
+    <div>
+      <div class="drawer-kicker" id="drawerKicker">Archive Record • 1776</div>
+      <h2 id="drawerTitle">The Declaration of Independence</h2>
+    </div>
+    <button class="drawer-close" id="drawerClose" aria-label="Close exhibition reading room">×</button>
+  </div>
+  <div class="drawer-cnt">
+    <div class="drawer-img-frame" id="drawerImgFrame">
+      <img id="drawerImg" class="drawer-img" src="" alt="Historical archival photograph" loading="lazy">
+      <div class="drawer-caption" id="drawerCaption">Archival document print, Library of Congress.</div>
+    </div>
+
+    <!-- Live "In The Moment" Capsule -->
+    <div class="sensory-capsule">
+      <div class="sensory-title">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        In The Moment: Sensory Context
+      </div>
+      <p id="drawerSensory">The room smells of horsehair plaster, stale pipe tobacco, and damp wool coats dried after a summer rain.</p>
+    </div>
+
+    <!-- Archival Audio Player Simulation -->
+    <div class="audio-artifact" id="audioArtifact">
+      <button class="audio-btn" id="audioToggle" aria-label="Listen to archival recording">▶</button>
+      <div class="audio-info">
+        <div class="audio-title" id="audioTitle">Digitized Primary Audio / Speech</div>
+        <div class="audio-meta" id="audioMeta">Archival public domain restoration</div>
+      </div>
+    </div>
+
+    <div class="d-data-grid">
+      <div class="d-data-item"><span>Primary Actors</span><strong id="drawerActors">Thomas Jefferson, John Adams</strong></div>
+      <div class="d-data-item"><span>Geographic Core</span><strong id="drawerPlace">Philadelphia, Pennsylvania</strong></div>
+    </div>
+
+    <div class="quote-panel" id="drawerQuoteBox">
+      <div id="drawerQuote">"We hold these truths to be self-evident, that all men are created equal..."</div>
+      <cite id="drawerCite">— Thomas Jefferson, July 4, 1776</cite>
+    </div>
+
+    <div class="d-data-item" style="margin-bottom:18px">
+      <span>Historical Narrative & Critical Analysis</span>
+      <p id="drawerStory" style="margin:8px 0 0;font-size:14.5px;line-height:1.68;color:var(--fg)"></p>
+    </div>
+
+    <div class="d-data-item">
+      <span>Enduring Legacy & Repercussions</span>
+      <p id="drawerLegacy" style="margin:8px 0 0;font-size:14.5px;line-height:1.68;color:var(--fg)"></p>
+    </div>
+  </div>
+</aside>
+
+<div class="cursor-tip" id="tip"></div>
+
+<footer>
+  <div>
+    <strong>America’s Timeline</strong> — An open public history & civic education archive.
+  </div>
+  <div>
+    Curated from collections at the National Archives, Library of Congress, and Trans-Atlantic Slave Trade Database.
+  </div>
+</footer>
+
+<script>
+/* =========================================================================
+   1. CHRONOLOGICAL TIMELINE DATASET
+   ========================================================================= */
+const EVENTS = [
+  {
+    id: "cl-1", era: 0, year: "1492", label: "Columbian Encounter",
+    cat: "moment", shape: "t-moment",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/First_Voyage%2C_Departure_for_the_New_World%2C_August_3%2C_1492.jpg/800px-First_Voyage%2C_Departure_for_the_New_World%2C_August_3%2C_1492.jpg",
+    caption: "Columbus departs Spain, initiating transatlantic ecological exchange.",
+    sensory: "The wooden timbers of the Santa María creak against oceanic swells; the air smells of brine, wet canvas, and sulfur match-cords.",
+    actors: "Christopher Columbus, Taíno caciques", place: "Guanahaní (San Salvador)",
+    quote: "They traded with us and gave us everything they had, with good will... they were very well-formed, with handsome bodies and good faces.",
+    cite: "Christopher Columbus, Ship Log (October 12, 1492)",
+    story: "Columbus's landing initiated the 'Columbian Exchange,' a colossal biological and human collision that transferred crops, domestic animals, and Old World pathogens, permanently altering global ecology and indigenous populations.",
+    legacy: "Laid the groundwork for European empire-building, indigenous dispossession, and the establishment of the Atlantic slave trade."
+  },
+  {
+    id: "cl-2", era: 0, year: "1619", label: "First Enslaved Africans in Va.",
+    cat: "rights", shape: "t-rights",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Jamestown_settlement_reconstruction.jpg/800px-Jamestown_settlement_reconstruction.jpg",
+    caption: "Jamestown settlement landing area along the James River.",
+    sensory: "Heavy humidity blankets the brackish James River; iron chains rattle as captives disembark from the privateer White Lion.",
+    actors: "English Privateers, Governor Yeardley, Angela and 20+ Angolans", place: "Point Comfort (Hampton, Virginia)",
+    quote: "About the latter end of August, a Dutch man of Warr that sold us twenty and odd Negars...",
+    cite: "John Rolfe, Letter to Sir Edwin Sandys (1619)",
+    story: "Captured from the Portuguese slave vessel San Juan Bautista, '20 and odd' Angolans were landed at Point Comfort and traded for food, marking the genesis of chattel slavery across England's mainland colonies.",
+    legacy: "Inaugurated nearly two and a half centuries of legalized chattel bondage and racialized legal systems that defined early American capitalism."
+  },
+  {
+    id: "cl-3", era: 0, year: "1676", label: "Bacon’s Rebellion",
+    cat: "conflict", shape: "t-conflict",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Burning_of_Jamestown_Bacon_rebellion.jpg/800px-Burning_of_Jamestown_Bacon_rebellion.jpg",
+    caption: "The torching of Jamestown during Bacon's Rebellion.",
+    sensory: "Flames roar through wooden storehouses in Jamestown as armed indentured servants and enslaved laborers advance together on the governor's palace.",
+    actors: "Nathaniel Bacon, Governor William Berkeley", place: "Jamestown, Virginia",
+    quote: "For having protected, favored, and emboldened the Indians against His Majesty’s loyal subjects...",
+    cite: "Nathaniel Bacon, Declaration of the People (1676)",
+    story: "Frustrated frontier settlers rebelled against the colonial elite. Because poor European servants and enslaved Black Africans fought side by side, Virginia's planter class subsequently hardened legal racial castes through the 1705 Virginia Slave Codes.",
+    legacy: "Prompted colonial authorities to deliberately dismantle interracial labor alliances by conferring distinct racial privileges to poor whites."
+  },
+  {
+    id: "fd-1", era: 1, year: "1775", label: "Lexington & Concord",
+    cat: "conflict", shape: "t-conflict",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/The_Battle_of_Lexington.jpg/800px-The_Battle_of_Lexington.jpg",
+    caption: "The Battle of Lexington, April 19, 1775.",
+    sensory: "Dawn mist clings to the grass of Lexington Common; the sudden deafening clap of a flintlock musket cuts through the morning cold.",
+    actors: "Minutemen, Major John Pitcairn, Paul Revere", place: "Middlesex County, Massachusetts",
+    quote: "Stand your ground; don't fire unless fired upon, but if they mean to have a war, let it begin here.",
+    cite: "Captain John Parker to his Lexington militia (April 19, 1775)",
+    story: "British Regulars dispatched to seize colonial munitions encountered armed colonial militias. An unidentified gunshot—the 'shot heard 'round the world'—erupted into full-scale war.",
+    legacy: "Transformed political petitioning into armed revolution, compelling the colonies to establish the Continental Army under George Washington."
+  },
+  {
+    id: "fd-2", era: 1, year: "1776", label: "Declaration of Independence",
+    cat: "moment", shape: "t-moment",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Declaration_independence.jpg/800px-Declaration_independence.jpg",
+    caption: "John Trumbull's painting of the Drafting Committee presenting their text.",
+    sensory: "Horseflies bite through silk stockings in the closed assembly hall; the rhythmic scratching of goose-quill pens against parchment fills the quiet.",
+    actors: "Thomas Jefferson, John Adams, Benjamin Franklin", place: "Philadelphia, Pennsylvania",
+    quote: "We hold these truths to be self-evident, that all men are created equal, that they are endowed by their Creator with certain unalienable Rights...",
+    cite: "The Unanimous Declaration of the Thirteen United States (July 4, 1776)",
+    story: "Drafted primarily by Jefferson, the Declaration dissolved allegiances to King George III and grounded legitimate political power in the consent of the governed, despite coexisting with systemic slavery.",
+    legacy: "Became the premier democratic manifesto across world history, cited by abolitionists, suffragists, and civil rights leaders worldwide."
+  },
+  {
+    id: "fd-3", era: 1, year: "1787", label: "The Constitutional Convention",
+    cat: "culture", shape: "t-culture",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Scene_at_the_Signing_of_the_Constitution_of_the_United_States.jpg/800px-Scene_at_the_Signing_of_the_Constitution_of_the_United_States.jpg",
+    caption: "Delegates signing the U.S. Constitution in Philadelphia.",
+    sensory: "Heavy wool coats in a stuffy, closed hall; the rhythmic tap of George Washington's gavel presiding over heated sectional shouting matches.",
+    actors: "James Madison, Alexander Hamilton, George Washington", place: "Independence Hall, Philadelphia",
+    quote: "We the People of the United States, in Order to form a more perfect Union, establish Justice, insure domestic Tranquility...",
+    cite: "Preamble to the United States Constitution (September 17, 1787)",
+    story: "Delegates replaced the weak Articles of Confederation with a strong federal government, establishing checks and balances but embedding structural compromises on slavery (such as the Three-Fifths Clause and Fugitive Slave protection).",
+    legacy: "Created the world's longest-surviving written national constitution, setting up ongoing debates over federal authority versus state sovereignty."
+  },
+  {
+    id: "ex-1", era: 2, year: "1838", label: "The Trail of Tears",
+    cat: "rights", shape: "t-rights",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Trail_of_tears_map.png/800px-Trail_of_tears_map.png",
+    caption: "Historic routes of forced Indigenous removal across the American South.",
+    sensory: "Freezing rain turns red clay into knee-deep mud; wagons creak under the weight of sick elders while military bayonets push families westward.",
+    actors: "President Andrew Jackson, Chief John Ross, Gen. Winfield Scott", place: "Georgia/Tennessee to Indian Territory (Oklahoma)",
+    quote: "The Cherokee nation is a distinct community, occupying its own territory... in which the laws of Georgia can have no force.",
+    cite: "Chief Justice John Marshall, Worcester v. Georgia (1832) [ignored by Jackson]",
+    story: "Defying Supreme Court rulings, federal troops forcibly marched over 100,000 Cherokee, Creek, Choctaw, Chickasaw, and Seminole people from their ancestral homelands, causing thousands to perish from starvation, exposure, and disease.",
+    legacy: "Cleared millions of southern acres for the rapid expansion of the cotton plantation complex and racialized chattel slavery."
+  },
+  {
+    id: "ex-2", era: 2, year: "1863", label: "Battle of Gettysburg & Address",
+    cat: "conflict", shape: "t-conflict",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Abraham_Lincoln_November_1863.jpg/800px-Abraham_Lincoln_November_1863.jpg",
+    caption: "Abraham Lincoln photographed days before delivering the Gettysburg Address.",
+    sensory: "The thunder of 250 Confederate cannon shakes Cemetery Ridge; sulfur smoke burns the eyes and clouds the midday sun.",
+    actors: "Abraham Lincoln, Gen. George Meade, Gen. Robert E. Lee", place: "Gettysburg, Pennsylvania",
+    quote: "...that this nation, under God, shall have a new birth of freedom—and that government of the people, by the people, for the people, shall not perish from the earth.",
+    cite: "Abraham Lincoln, Gettysburg Address (November 19, 1863)",
+    story: "The bloodiest engagement of the Civil War resulted in 51,000 casualties and broke the second Confederate invasion of the North. Lincoln's brief address redefined the conflict from mere union preservation to a crusade for universal human liberty.",
+    legacy: "Marked the high-water mark of the Confederacy and articulated the modern moral rationale for the American republic."
+  },
+  {
+    id: "ex-3", era: 2, year: "1865", label: "13th Amendment & Juneteenth",
+    cat: "rights", shape: "t-rights",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/13th_Amendment_Pg1_Challenged.jpg/800px-13th_Amendment_Pg1_Challenged.jpg",
+    caption: "Official enrolled resolution proposing the Thirteenth Amendment.",
+    sensory: "Churches erupt in singing across Galveston as Union General Granger reads General Order No. 3 aloud from the balcony of Ashton Villa.",
+    actors: "Abraham Lincoln, Frederick Douglass, Gen. Gordon Granger", place: "Galveston, Texas & Washington, D.C.",
+    quote: "Neither slavery nor involuntary servitude... shall exist within the United States, or any place subject to their jurisdiction.",
+    cite: "13th Amendment to the U.S. Constitution (1865)",
+    story: "Ratification of the Thirteenth Amendment legally abolished slavery throughout the United States. On June 19, 1865 (Juneteenth), Union troops in Galveston enforced the emancipation of the nation's last held enslaved populations.",
+    legacy: "Ended legal bondage for four million people, though subsequent Black Codes and sharecropping created new forms of racial suppression."
+  },
+  {
+    id: "gd-1", era: 3, year: "1890", label: "Wounded Knee Massacre",
+    cat: "conflict", shape: "t-conflict",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Woundedknee1891.jpg/800px-Woundedknee1891.jpg",
+    caption: "Mass grave burial following the massacre at Wounded Knee.",
+    sensory: "Rapid, hammering bursts of Hotchkiss revolving cannons tear through the freezing ravine; snow turns red across the frozen creek bed.",
+    actors: "Chief Spotted Elk, 7th U.S. Cavalry", place: "Wounded Knee Creek, South Dakota",
+    quote: "I did not know then how much was ended... A people's dream died there. It was a beautiful dream.",
+    cite: "Black Elk, Oglala Lakota Holy Man (1931)",
+    story: "U.S. Cavalry surrounded an encampment of Miniconjou Lakota to disarm them. A struggle ensued, leading soldiers to massacre over 250 unarmed men, women, and children, effectively terminating armed western Indigenous resistance.",
+    legacy: "Marked the symbolic and brutal closure of the American Indian Wars and accelerated the forced assimilation policies of Indian boarding schools."
+  },
+  {
+    id: "gd-2", era: 3, year: "1896", label: "Plessy v. Ferguson",
+    cat: "rights", shape: "t-rights",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/HomerPlessy.jpg/800px-HomerPlessy.jpg",
+    caption: "Homer Plessy, civil rights activist who challenged railway segregation.",
+    sensory: "The rattle of iron train wheels along the New Orleans line; a conductor demanding an octoroon passenger move into the designated 'colored' car.",
+    actors: "Homer Plessy, Justice Henry Billings Brown, Justice John Marshall Harlan", place: "New Orleans, Louisiana & Washington, D.C.",
+    quote: "Our Constitution is color-blind, and neither knows nor tolerates classes among citizens.",
+    cite: "Justice John Marshall Harlan, Dissenting Opinion in Plessy v. Ferguson (1896)",
+    story: "The Supreme Court upheld racial segregation under the 'separate but equal' doctrine, codifying Jim Crow statutes into constitutional law for more than half a century.",
+    legacy: "Legitimized systemic segregation across schools, public transit, hospitals, and civic facilities until overturned by Brown v. Board of Education."
+  },
+  {
+    id: "ww-1", era: 4, year: "1920", label: "19th Amendment: Suffrage",
+    cat: "rights", shape: "t-rights",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Suffragettes_parade_down_Fifth_Avenue%2C_1917.jpg/800px-Suffragettes_parade_down_Fifth_Avenue%2C_1917.jpg",
+    caption: "Suffragists marching down Fifth Avenue, New York City.",
+    sensory: "Purple, white, and gold sashes fluttering in the wind; cheers and car horns echoing down Pennsylvania Avenue as banners are raised.",
+    actors: "Alice Paul, Ida B. Wells, Carrie Chapman Catt, Harry Burn", place: "Nashville, Tennessee & Washington, D.C.",
+    quote: "The right of citizens of the United States to vote shall not be denied or abridged by the United States or by any State on account of sex.",
+    cite: "19th Amendment to the United States Constitution (August 18, 1920)",
+    story: "Culminating over seven decades of campaigning that began at Seneca Falls, women secured constitutional voting rights following Tennessee's dramatic single-vote ratification.",
+    legacy: "Enfranchised over 26 million American women, though Black, Indigenous, and Asian American women continued confronting severe poll taxes and racial voter suppression."
+  },
+  {
+    id: "ww-2", era: 4, year: "1941", label: "Pearl Harbor Attack",
+    cat: "conflict", shape: "t-conflict",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/USS_ARIZONA_at_Pearl_Harbor.jpg/800px-USS_ARIZONA_at_Pearl_Harbor.jpg",
+    caption: "The USS Arizona burning during the Japanese attack on Pearl Harbor.",
+    sensory: "Screaming aircraft engines break the Sunday morning calm; thick black fuel oil coats the waters of Battleship Row as sirens wail.",
+    actors: "Franklin D. Roosevelt, Adm. Husband Kimmel, Adm. Isoroku Yamamoto", place: "Oahu, Hawaii Territory",
+    quote: "Yesterday, December 7th, 1941—a date which will live in infamy...",
+    cite: "Franklin D. Roosevelt, Address to Joint Session of Congress (December 8, 1941)",
+    story: "A surprise imperial Japanese air assault killed over 2,400 Americans and crippled the Pacific Fleet, propelling the United States from neutrality directly into World War II.",
+    legacy: "Catalyzed total American wartime industrial mobilization, ended American isolationism, and led to the executive order forcing Japanese American internment."
+  },
+  {
+    id: "ww-3", era: 4, year: "1945", label: "Atomic Bombings & End of WWII",
+    cat: "conflict", shape: "t-conflict",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Atomic_bombing_of_Japan.jpg/800px-Atomic_bombing_of_Japan.jpg",
+    caption: "Mushroom cloud over Nagasaki, August 9, 1945.",
+    sensory: "A silent flash brighter than a thousand suns, followed seconds later by a seismic shockwave shattering glass and incinerating timber for miles.",
+    actors: "Harry S. Truman, J. Robert Oppenheimer, Paul Tibbets", place: "Hiroshima & Nagasaki, Japan",
+    quote: "We have spent two billion dollars on the greatest scientific gamble in history—and won.",
+    cite: "President Harry S. Truman, White House Press Release (August 6, 1945)",
+    story: "The deployment of atomic weapons over Hiroshima and Nagasaki prompted Imperial Japan's unconditional surrender, ending World War II and opening the nuclear era.",
+    legacy: "Established the United States as a global superpower and inaugurated the existential deterrence doctrines of the nuclear Cold War."
+  },
+  {
+    id: "ww-4", era: 4, year: "1954", label: "Brown v. Board of Education",
+    cat: "rights", shape: "t-rights",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/George_E.C._Hayes%2C_Thurgood_Marshall%2C_and_James_M._Nabrit_congratulate_each_other.jpg/800px-George_E.C._Hayes%2C_Thurgood_Marshall%2C_and_James_M._Nabrit_congratulate_each_other.jpg",
+    caption: "Attorneys George Hayes, Thurgood Marshall, and James Nabrit celebrate their victory.",
+    sensory: "Absolute silence inside the marble Supreme Court chamber as Chief Justice Warren reads the unanimous verdict to an anxious gallery.",
+    actors: "Thurgood Marshall, Linda Brown, Chief Justice Earl Warren", place: "Topeka, Kansas & Washington, D.C.",
+    quote: "We conclude that in the field of public education the doctrine of 'separate but equal' has no place. Separate educational facilities are inherently unequal.",
+    cite: "Chief Justice Earl Warren, Brown v. Board of Education (May 17, 1954)",
+    story: "In a unanimous 9–0 decision, the Supreme Court struck down state-mandated racial segregation in public schools, overturning Plessy v. Ferguson as a violation of the 14th Amendment's Equal Protection Clause.",
+    legacy: "Served as the legal springboard for the modern Civil Rights Movement, provoking 'Massive Resistance' across the South and subsequent federal desegregation enforcement."
+  },
+  {
+    id: "ww-5", era: 4, year: "1963", label: "March on Washington",
+    cat: "rights", shape: "t-rights",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Martin_Luther_King_-_March_on_Washington.jpg/800px-Martin_Luther_King_-_March_on_Washington.jpg",
+    caption: "Dr. Martin Luther King Jr. delivering his address before the Lincoln Memorial.",
+    sensory: "A sea of 250,000 citizens standing shoulder-to-shoulder in the midday August heat; King's resonant baritone reverberating over the Reflecting Pool.",
+    actors: "Martin Luther King Jr., John Lewis, A. Philip Randolph, Bayard Rustin", place: "Lincoln Memorial, Washington, D.C.",
+    quote: "I have a dream that one day this nation will rise up and live out the true meaning of its creed: 'We hold these truths to be self-evident, that all men are created equal.'",
+    cite: "Rev. Dr. Martin Luther King Jr. (August 28, 1963)",
+    story: "Over a quarter-million demonstrators gathered peacefully for 'Jobs and Freedom.' King's soaring rhetoric captured national attention, exerting immense pressure on Congress to pass comprehensive civil rights legislation.",
+    legacy: "Directly propelled passage of the Civil Rights Act of 1964 and the Voting Rights Act of 1965, outlawing Jim Crow segregation and discriminatory voting practices."
+  },
+  {
+    id: "ww-6", era: 4, year: "1969", label: "Apollo 11 Moon Landing",
+    cat: "moment", shape: "t-moment",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Buzz_salutes_the_U.S._Flag_on_the_Moon.jpg/800px-Buzz_salutes_the_U.S._Flag_on_the_Moon.jpg",
+    caption: "Buzz Aldrin stands beside the American flag on the lunar surface.",
+    sensory: "The static hiss of telemetry headphones in Mission Control; the lunar module engine thruster kicking up fine gray dust on the Sea of Tranquility.",
+    actors: "Neil Armstrong, Buzz Aldrin, Michael Collins, Katherine Johnson", place: "Sea of Tranquility, The Moon",
+    quote: "That's one small step for [a] man, one giant leap for mankind.",
+    cite: "Neil Armstrong (July 20, 1969)",
+    story: "Apollo 11 fulfilled President Kennedy's 1961 challenge to land astronauts on the Moon before the decade's end, clinching the Cold War Space Race against the Soviet Union.",
+    legacy: "Demonstrated unprecedented scientific, organizational, and technological capability, spurring breakthroughs in computing and telecommunications."
+  },
+  {
+    id: "md-1", era: 5, year: "2001", label: "September 11 Attacks",
+    cat: "conflict", shape: "t-conflict",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Pentagon_on_September_11_2001.jpg/800px-Pentagon_on_September_11_2001.jpg",
+    caption: "Smoke rising from the damaged southwest face of the Pentagon.",
+    sensory: "Acrid smells of pulverized concrete and burning jet fuel fill Lower Manhattan; emergency sirens echo through dust-choked downtown streets.",
+    actors: "Al-Qaeda hijackers, FDNY/NYPD first responders, President George W. Bush", place: "New York City, Arlington, VA, Shanksville, PA",
+    quote: "Terrorist attacks can shake the foundations of our biggest buildings, but they cannot touch the foundation of America.",
+    cite: "President George W. Bush, Address to the Nation (September 11, 2001)",
+    story: "Nineteen hijackers coordinated the deadliest terrorist attack in world history, crashing commercial planes into the World Trade Center towers and the Pentagon, claiming 2,977 civilian lives.",
+    legacy: "Ignited the global 'War on Terror', military invasions of Afghanistan and Iraq, creation of the Department of Homeland Security, and extensive federal surveillance powers under the USA PATRIOT Act."
+  },
+  {
+    id: "md-2", era: 5, year: "2008", label: "Election of Barack Obama",
+    cat: "moment", shape: "t-moment",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Official_portrait_of_Barack_Obama.jpg/800px-Official_portrait_of_Barack_Obama.jpg",
+    caption: "Official presidential portrait of Barack Obama.",
+    sensory: "Cheers of hundreds of thousands packed into Chicago's Grant Park under an autumn night sky; tears running down the cheeks of civil rights veterans.",
+    actors: "Barack Obama, John McCain, Jesse Jackson", place: "Grant Park, Chicago, Illinois",
+    quote: "If there is anyone out there who still doubts that America is a place where all things are possible... tonight is your answer.",
+    cite: "President-Elect Barack Obama, Victory Speech (November 4, 2008)",
+    story: "Barack Obama won the presidency as the first African American Chief Executive, taking office amid the worst global financial crisis since the Great Depression.",
+    legacy: "A historic racial milestone; his administration enacted the Affordable Care Act and navigated major economic recovery efforts while drawing deep political polarization."
+  },
+  {
+    id: "md-3", era: 5, year: "2015", label: "Obergefell v. Hodges",
+    cat: "rights", shape: "t-rights",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/White_House_Rainbow.jpg/800px-White_House_Rainbow.jpg",
+    caption: "The White House illuminated in rainbow colors following the ruling.",
+    sensory: "Chants of 'Love Wins' echoing against the Supreme Court plaza as wedding veils, rainbow flags, and joyous embraces fill the steps.",
+    actors: "Jim Obergefell, Justice Anthony Kennedy", place: "Washington, D.C.",
+    quote: "They ask for equal dignity in the eyes of the law. The Constitution grants them that dignity.",
+    cite: "Justice Anthony Kennedy, Majority Opinion in Obergefell v. Hodges (June 26, 2015)",
+    story: "In a 5–4 landmark decision, the Supreme Court ruled that the fundamental right to marry is guaranteed to same-sex couples by both the Due Process and Equal Protection Clauses of the 14th Amendment.",
+    legacy: "Legalized same-sex marriage nationwide, overturning state bans and marking the swiftest civil rights transformation in modern American judicial history."
+  },
+  {
+    id: "md-4", era: 5, year: "2020", label: "COVID-19 & Racial Reckoning",
+    cat: "moment", shape: "t-moment",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/SARS-CoV-2_without_background.png/800px-SARS-CoV-2_without_background.png",
+    caption: "Ultrastructural representation of the SARS-CoV-2 coronavirus.",
+    sensory: "Eerie quiet over deserted metropolitan highways; the distant, constant wail of ambulance sirens outside overburdened urban hospitals.",
+    actors: "Healthcare workers, Dr. Anthony Fauci, Millions of marchers", place: "Nationwide",
+    quote: "In this moment of national crisis and reckonings, we are reminded of our shared vulnerability and shared obligation.",
+    cite: "Congressional Record, National Emergency Address (2020)",
+    story: "A global coronavirus pandemic claimed over one million American lives, shut down schools and workplaces, and coincided with massive global protests demanding racial justice following the murder of George Floyd.",
+    legacy: "Transformed global health infrastructure, introduced widespread remote labor, and reignited national debates regarding public health mandates and policing."
+  },
+  {
+    id: "md-5", era: 5, year: "2026", label: "The Semiquincentennial (250 Years)",
+    cat: "culture", shape: "t-culture",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Liberty_Bell_2008.jpg/800px-Liberty_Bell_2008.jpg",
+    caption: "The Liberty Bell in Philadelphia, historic symbol of independence.",
+    sensory: "Crowds gather outside Independence Hall as bells ring across the riverfront; digital exhibits display the evolving words of 1776.",
+    actors: "The American Public, Historians, Educators", place: "Philadelphia & Across the 50 States",
+    quote: "Two hundred and fifty years after our founding, the American project remains what it has always been: an unfinished struggle for a more perfect union.",
+    cite: "National Archives Semiquincentennial Commission (2026)",
+    story: "The United States observes 250 years since the signing of the Declaration of Independence, evaluating its triumphs, unresolved racial and economic fault lines, and future constitutional resilience.",
+    legacy: "A national moment of reflection on democratic survival, civil discourse, and the global responsibility of the American experiment."
+  }
+];
+
+/* =========================================================================
+   2. 50 STATES COMPLETE CARTOGRAM DATASET
+   ========================================================================= */
+const STATES_DATA = {
+  "AL": { name:"Alabama", adm:"Dec 14, 1819 (22nd)", cap:"Montgomery", color:"var(--e2)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Alabama_State_Capitol_Montgomery.jpg/800px-Alabama_State_Capitol_Montgomery.jpg",
+          origin:"Muscogee Creek and Choctaw lands, colonized by France, ceded by Britain, organized from Mississippi Territory.",
+          culture:"Deep South cotton economy driven by slave labor; birthplace of both the Confederacy (1861) and modern Civil Rights movements (1955-1965).",
+          flash:"Montgomery Bus Boycott (1955) and Selma-to-Montgomery Voting Rights Marches (1965)." },
+  "AK": { name:"Alaska", adm:"Jan 3, 1959 (49th)", cap:"Juneau", color:"var(--e5)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Denali_from_Eielson_Visitor_Center.jpg/800px-Denali_from_Eielson_Visitor_Center.jpg",
+          origin:"Ancestral home of Inuit, Yupik, and Tlingit peoples. Purchased from Tsarist Russia in 1867 for $7.2M ('Seward's Folly').",
+          culture:"Resource frontier anchored by Arctic petroleum, indigenous corporate sovereignty (ANCSA), and pivotal North Pacific defense positioning.",
+          flash:"1964 Great Alaska Earthquake (9.2 Mw) and the construction of the Trans-Alaska Pipeline System." },
+  "AZ": { name:"Arizona", adm:"Feb 14, 1912 (48th)", cap:"Phoenix", color:"var(--e4)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Grand_Canyon_view_from_Pima_Point_2010.jpg/800px-Grand_Canyon_view_from_Pima_Point_2010.jpg",
+          origin:"Diné (Navajo), Apache, and Hopi lands. Acquired from Mexico via the 1848 Treaty of Guadalupe Hidalgo and 1853 Gadsden Purchase.",
+          culture:"Copper and ranching frontier transformed by desert reclamation canals and modern Sun Belt aerospace and semiconductor expansions.",
+          flash:"Prolonged Apache Wars (1861-1886) and foundational water rights compacts along the Colorado River." },
+  "AR": { name:"Arkansas", adm:"Jun 15, 1836 (25th)", cap:"Little Rock", color:"var(--e2)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Arkansas_State_Capitol.jpg/800px-Arkansas_State_Capitol.jpg",
+          origin:"Quapaw and Osage territories; acquired under the 1803 Louisiana Purchase.",
+          culture:"Mississippi Delta plantation economy contrasted with Ozark mountain homesteads; agricultural logistics giant.",
+          flash:"Little Rock Central High School Desegregation Crisis (1957) enforced by the 101st Airborne." },
+  "CA": { name:"California", adm:"Sep 9, 1850 (31st)", cap:"Sacramento", color:"var(--e2)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/GoldenGateBridge-001.jpg/800px-GoldenGateBridge-001.jpg",
+          origin:"Home to over 100 Indigenous tribes; colonized under Spanish Catholic missions and Mexican ranchos before seizure in 1846.",
+          culture:"1848 Gold Rush propelled swift statehood. Today the world's 5th largest economy, leading technology, agriculture, and cinema.",
+          flash:"Free Speech Movement at Berkeley (1964) and the United Farm Workers Delano Grape Strike." },
+  "CO": { name:"Colorado", adm:"Aug 1, 1876 (38th)", cap:"Denver", color:"var(--e3)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Pikes_Peak_from_Garden_of_the_Gods.jpg/800px-Pikes_Peak_from_Garden_of_the_Gods.jpg",
+          origin:"Ancestral Ute, Cheyenne, and Arapaho territories; organized into a territory following the 1858 Pike's Peak Gold Rush.",
+          culture:"High-altitude mining and ranching economy evolved into an aerospace, biomedical, and outdoor recreation hub.",
+          flash:"Sand Creek Massacre (1864) where federal cavalry attacked a peaceful Cheyenne encampment." },
+  "CT": { name:"Connecticut", adm:"Jan 9, 1788 (5th)", cap:"Hartford", color:"var(--e1)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Connecticut_State_Capitol.jpg/800px-Connecticut_State_Capitol.jpg",
+          origin:"Mohegan and Pequot lands; founded by Puritan colonists who drafted the Fundamental Orders of 1639.",
+          culture:"Maritime commerce and early precision manufacturing (firearms, clocks) that shifted into an insurance and financial capital.",
+          flash:"The Pequot War (1637) and legal defense of reproductive autonomy in Griswold v. Connecticut (1965)." },
+  "DE": { name:"Delaware", adm:"Dec 7, 1787 (1st)", cap:"Dover", color:"var(--e1)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Delaware_River_from_Washington_Crossing_Historic_Park.jpg/800px-Delaware_River_from_Washington_Crossing_Historic_Park.jpg",
+          origin:"Lenape homeland; colonized by Sweden and the Dutch before English Duke of York control.",
+          culture:"Border slave state that remained loyal to the Union; pioneer in industrial chemical engineering and American corporate law.",
+          flash:"First state to ratify the U.S. Constitution (Dec 7, 1787)." },
+  "FL": { name:"Florida", adm:"Mar 3, 1845 (27th)", cap:"Tallahassee", color:"var(--e2)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Castillo_de_San_Marcos_St_Augustine.jpg/800px-Castillo_de_San_Marcos_St_Augustine.jpg",
+          origin:"Calusa, Timucua, and Apalachee lands. Spanish colonization (St. Augustine, 1565); ceded to U.S. in the 1819 Adams-Onís Treaty.",
+          culture:"Three brutal Seminole Wars opened agricultural lands; transformed by space exploration (Cape Canaveral) and Caribbean immigration.",
+          flash:"The 2000 Presidential Election recount culminating in Bush v. Gore." },
+  "GA": { name:"Georgia", adm:"Jan 2, 1788 (4th)", cap:"Atlanta", color:"var(--e1)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Georgia_State_Capitol.jpg/800px-Georgia_State_Capitol.jpg",
+          origin:"Creek and Cherokee territories; founded in 1732 as a debtor's haven and imperial buffer colony against Spanish Florida.",
+          culture:"Center of King Cotton and Confederate logistics; rebuilt as the civil rights cradle and commercial capital of the New South.",
+          flash:"Sherman's March to the Sea (1864) and the founding headquarters of Dr. King's SCLC." },
+  "HI": { name:"Hawaii", adm:"Aug 21, 1959 (50th)", cap:"Honolulu", color:"var(--e5)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Diamond_Head_crater_Oahu.jpg/800px-Diamond_Head_crater_Oahu.jpg",
+          origin:"Sovereign Polynesian kingdom united under Kamehameha I in 1810; illegally overthrown by American sugar planters in 1893.",
+          culture:"Multicultural melting pot anchored by Native Hawaiian traditions, Asian plantation migrations, and Pacific naval staging.",
+          flash:"Overthrow of Queen Liliʻuokalani (1893) and the 1941 attack on Pearl Harbor." },
+  "ID": { name:"Idaho", adm:"Jul 3, 1890 (43rd)", cap:"Boise", color:"var(--e3)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Sawtooth_Range_Idaho.jpg/800px-Sawtooth_Range_Idaho.jpg",
+          origin:"Shoshone, Bannock, and Nez Perce lands; organized during the Civil War following northern silver rushes.",
+          culture:"Frontier mining and potato farming transitioned into memory chip technology and timber production.",
+          flash:"Flight of the Nez Perce under Chief Joseph (1877) attempting to reach sanctuary in Canada." },
+  "IL": { name:"Illinois", adm:"Dec 3, 1818 (21st)", cap:"Springfield", color:"var(--e2)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Chicago_Skyline_view.jpg/800px-Chicago_Skyline_view.jpg",
+          origin:"Illiniwek Confederacy territories; explored by Marquette and Jolliet; organized from the Northwest Territory.",
+          culture:"Agricultural prairies connected to the global rail and commodities hub of Chicago; political cradle of Lincoln and Obama.",
+          flash:"The Great Chicago Fire (1871) and the Haymarket Labor Affair (1886)." },
+  "IN": { name:"Indiana", adm:"Dec 11, 1816 (19th)", cap:"Indianapolis", color:"var(--e2)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Indiana_State_House.jpg/800px-Indiana_State_House.jpg",
+          origin:"Miami, Potawatomi, and Shawnee lands. Battle of Tippecanoe (1811) shattered Tecumseh's defensive confederacy.",
+          culture:"Midwestern agricultural engine and steel-belt powerhouse along Lake Michigan (Gary); legendary basketball culture.",
+          flash:"The Battle of Tippecanoe (1811) and the rise of organized automobile manufacturing." },
+  "IA": { name:"Iowa", adm:"Dec 28, 1846 (29th)", cap:"Des Moines", color:"var(--e2)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Iowa_State_Capitol.jpg/800px-Iowa_State_Capitol.jpg",
+          origin:"Ioway, Sauk, and Meskwaki lands acquired through the Louisiana Purchase.",
+          culture:"Rich glacial topsoil establishing the nation's premier corn and soybean agricultural economy; traditionally the first presidential caucus.",
+          flash:"Enacted early integrated schooling in Clark v. Board of School Directors (1868)." },
+  "KS": { name:"Kansas", adm:"Jan 29, 1861 (34th)", cap:"Topeka", color:"var(--e2)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/John_Brown_portrait_1859.jpg/800px-John_Brown_portrait_1859.jpg",
+          origin:"Kanza, Osage, and Pawnee territories; opened for settlement under the Kansas-Nebraska Act of 1854.",
+          culture:"Abolitionist and pro-slavery guerrilla warfare gave it the name 'Bleeding Kansas'; major wheat and aviation center.",
+          flash:"Bleeding Kansas border wars and the origin of Brown v. Board of Education in Topeka (1954)." },
+  "KY": { name:"Kentucky", adm:"Jun 1, 1792 (15th)", cap:"Frankfort", color:"var(--e1)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Cumberland_Falls_KY.jpg/800px-Cumberland_Falls_KY.jpg",
+          origin:"Shawnee and Cherokee hunting territory; explored by Daniel Boone; partitioned from western Virginia.",
+          culture:"Divided border state that did not secede during the Civil War; renowned for thoroughbred racing, bourbon, and coal mining.",
+          flash:"Birthplace of both Abraham Lincoln and Confederate President Jefferson Davis." },
+  "LA": { name:"Louisiana", adm:"Apr 30, 1812 (18th)", cap:"Baton Rouge", color:"var(--e1)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/French_Quarter_New_Orleans.jpg/800px-French_Quarter_New_Orleans.jpg",
+          origin:"Chitimacha and Choctaw lands; colonized by France and Spain; purchased by Jefferson in 1803.",
+          culture:"Creole, Cajun, and African cultural matrix; legal system rooted in the Napoleonic Code; birthplace of jazz music.",
+          flash:"Battle of New Orleans (1815) and Hurricane Katrina's devastating landfall (2005)." },
+  "ME": { name:"Maine", adm:"Mar 15, 1820 (23rd)", cap:"Augusta", color:"var(--e2)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Bass_Harbor_Head_Light_Acadia.jpg/800px-Bass_Harbor_Head_Light_Acadia.jpg",
+          origin:"Wabanaki Confederacy homeland; administered as an enclave of Massachusetts until partitioned under the Missouri Compromise.",
+          culture:"Timber, fishing, and shipbuilding economy; known for rocky coasts, lobstering, and early abolitionist activism.",
+          flash:"Admission as a free state under the Missouri Compromise of 1820 to maintain Senate balance." },
+  "MD": { name:"Maryland", adm:"Apr 28, 1788 (7th)", cap:"Annapolis", color:"var(--e1)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Fort_McHenry_Baltimore.jpg/800px-Fort_McHenry_Baltimore.jpg",
+          origin:"Piscataway and Susquehannock lands; founded in 1632 as a haven for English Roman Catholics.",
+          culture:"Chesapeake tobacco plantations dependent on slave labor; strategically vital Union border state during the Civil War.",
+          flash:"British bombardment of Fort McHenry inspiring the Star-Spangled Banner (1814) and Battle of Antietam (1862)." },
+  "MA": { name:"Massachusetts", adm:"Feb 6, 1788 (6th)", cap:"Boston", color:"var(--e1)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Faneuil_Hall_Boston.jpg/800px-Faneuil_Hall_Boston.jpg",
+          origin:"Wampanoag and Massachusett territories; settled by Pilgrims (1620) and Puritans (1630).",
+          culture:"Cradle of American liberty; led maritime commerce, early textile industrialization, transcendentalism, and higher education.",
+          flash:"Boston Massacre (1770), Boston Tea Party (1773), and the Battle of Bunker Hill (1775)." },
+  "MI": { name:"Michigan", adm:"Jan 26, 1837 (26th)", cap:"Lansing", color:"var(--e2)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Detroit_skyline_from_Windsor.jpg/800px-Detroit_skyline_from_Windsor.jpg",
+          origin:"Anishinaabe (Ojibwe, Odawa, Potawatomi) lands; French fur trading post at Detroit.",
+          culture:"Pioneered modern industrial assembly line mass production (Ford, GM); major destination of the Great Migration.",
+          flash:"The Toledo War border dispute (1835) and the 1936-37 Flint Sit-Down Strike establishing the UAW." },
+  "MN": { name:"Minnesota", adm:"May 11, 1858 (32nd)", cap:"St. Paul", color:"var(--e2)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Split_Rock_Lighthouse_Lake_Superior.jpg/800px-Split_Rock_Lighthouse_Lake_Superior.jpg",
+          origin:"Dakota and Ojibwe homelands; headwaters of the Mississippi River.",
+          culture:"Heavy Scandinavian and German homestead migrations; iron ore mining in the Mesabi Range; flour milling capital.",
+          flash:"The U.S.–Dakota War of 1862 culminating in the execution of 38 Dakota men in Mankato." },
+  "MS": { name:"Mississippi", adm:"Dec 10, 1817 (20th)", cap:"Jackson", color:"var(--e2)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Old_Capitol_Museum_Jackson_MS.jpg/800px-Old_Capitol_Museum_Jackson_MS.jpg",
+          origin:"Choctaw and Chickasaw homelands; forced native removals opened rich bottomlands for enslaved cotton labor.",
+          culture:"Heart of the Cotton Kingdom; epicenter of violent civil rights clashes; birthplace of Delta Blues music.",
+          flash:"Murder of Emmett Till (1955) and Freedom Summer voter registration campaigns (1964)." },
+  "MO": { name:"Missouri", adm:"Aug 10, 1821 (24th)", cap:"Jefferson City", color:"var(--e2)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/St_Louis_Gateway_Arch.jpg/800px-St_Louis_Gateway_Arch.jpg",
+          origin:"Osage and Missouria territories; pivotal river trading junction at the confluence of the Mississippi and Missouri.",
+          culture:"Admitted as a slave state triggering bitter congressional debate; gateway to western pioneer trails.",
+          flash:"Dred Scott v. Sandford (originating in St. Louis) and the 2014 Ferguson racial justice demonstrations." },
+  "MT": { name:"Montana", adm:"Nov 8, 1889 (41st)", cap:"Helena", color:"var(--e3)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Glacier_National_Park_Montana.jpg/800px-Glacier_National_Park_Montana.jpg",
+          origin:"Blackfeet, Crow, Salish, and Cheyenne territories; gold and copper strikes at Butte created boom cities.",
+          culture:"Copper mining magnates controlled early state politics; vast cattle ranching and wilderness conservation.",
+          flash:"Battle of the Little Bighorn (1876) where Lakota and Cheyenne forces wiped out Custer's battalion." },
+  "NE": { name:"Nebraska", adm:"Mar 1, 1867 (37th)", cap:"Lincoln", color:"var(--e3)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Chimney_Rock_Nebraska.jpg/800px-Chimney_Rock_Nebraska.jpg",
+          origin:"Pawnee and Omaha lands; traversed by the Oregon Trail and the First Transcontinental Railroad.",
+          culture:"Homestead Act settlement created vast agricultural grain corridors; notable for its unique nonpartisan unicameral legislature.",
+          flash:"Standing Bear v. Crook (1879), declaring that an Indian is legally recognized as a 'person' under U.S. law." },
+  "NV": { name:"Nevada", adm:"Oct 31, 1864 (36th)", cap:"Carson City", color:"var(--e3)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Hoover_Dam_Nevada_Arizona.jpg/800px-Hoover_Dam_Nevada_Arizona.jpg",
+          origin:"Paiute and Shoshone lands; Comstock Lode silver discovery in 1859 catalyzed rapid territorial growth.",
+          culture:"Admitted during the Civil War to secure its silver wealth for Lincoln ('Battle Born'); economy redefined by gaming and mining.",
+          flash:"Construction of the Hoover Dam (1931-1936) and Cold War nuclear detonations at the Nevada Test Site." },
+  "NH": { name:"New Hampshire", adm:"Jun 21, 1788 (9th)", cap:"Concord", color:"var(--e1)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Mount_Washington_New_Hampshire.jpg/800px-Mount_Washington_New_Hampshire.jpg",
+          origin:"Abenaki homeland; settled as a fishing and timber colony in 1623; first to establish an independent government in 1776.",
+          culture:"Granite quarries, timber mills, and textile manufacturing; famed for holding the first-in-the-nation presidential primary.",
+          flash:"9th state to ratify the U.S. Constitution (June 21, 1788), officially putting the document into legal effect." },
+  "NJ": { name:"New Jersey", adm:"Dec 18, 1787 (3rd)", cap:"Trenton", color:"var(--e1)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Washington_Crossing_the_Delaware_by_Emanuel_Leutze%2C_MMA-NYC%2C_1851.jpg/800px-Washington_Crossing_the_Delaware_by_Emanuel_Leutze%2C_MMA-NYC%2C_1851.jpg",
+          origin:"Lenape territory; granted to Sir George Carteret and Lord Berkeley; pivotal battleground of the American Revolution.",
+          culture:"Known as the 'Crossroads of the Revolution'; evolved into an industrial innovator (Edison laboratories) and pharmaceutical leader.",
+          flash:"Washington's daring crossing of the icy Delaware River and victory at Trenton (December 1776)." },
+  "NM": { name:"New Mexico", adm:"Jan 6, 1912 (47th)", cap:"Santa Fe", color:"var(--e4)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Taos_Pueblo_New_Mexico.jpg/800px-Taos_Pueblo_New_Mexico.jpg",
+          origin:"Pueblo, Navajo, and Apache lands; Spanish colonization in 1598 (Santa Fe established 1610); annexed following Mexican War.",
+          culture:"Distinctive tri-cultural heritage (Indigenous, Hispano, Anglo); major center of federal nuclear defense research (Los Alamos).",
+          flash:"The Pueblo Revolt of 1680 (expelling the Spanish for 12 years) and the Trinity Nuclear Test (1945)." },
+  "NY": { name:"New York", adm:"Jul 26, 1788 (11th)", cap:"Albany", color:"var(--e1)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Statue_of_Liberty_7.jpg/800px-Statue_of_Liberty_7.jpg",
+          origin:"Haudenosaunee (Iroquois) Confederacy and Lenape territories; Dutch colony of New Amsterdam seized by the British in 1664.",
+          culture:"Erie Canal transformed New York City into the financial, immigration, and publishing gateway of the Western Hemisphere.",
+          flash:"Ellis Island immigration port, Harlem Renaissance cultural flowering, and the September 11 attacks (2001)." },
+  "NC": { name:"North Carolina", adm:"Nov 21, 1789 (12th)", cap:"Raleigh", color:"var(--e1)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Wright_Flyer_Kitty_Hawk_1903.jpg/800px-Wright_Flyer_Kitty_Hawk_1903.jpg",
+          origin:"Cherokee, Tuscarora, and Catawba territories; site of the mysterious 'Lost Colony' of Roanoke (1587).",
+          culture:"Tobacco and furniture manufacturing leader; Research Triangle technological transformation; Outer Banks maritime heritage.",
+          flash:"Wright Brothers' first powered airplane flight at Kitty Hawk (1903) and the Greensboro sit-ins (1960)." },
+  "ND": { name:"North Dakota", adm:"Nov 2, 1889 (39th)", cap:"Bismarck", color:"var(--e3)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Theodore_Roosevelt_National_Park_North_Dakota.jpg/800px-Theodore_Roosevelt_National_Park_North_Dakota.jpg",
+          origin:"Mandan, Hidatsa, Arikara, and Sioux lands; settled heavily by Norwegian and German-Russian homesteaders.",
+          culture:"Massive wheat and durum agriculture transformed in the 21st century by the Bakken shale petroleum boom.",
+          flash:"Dakota Access Pipeline protests at Standing Rock (2016) centered on indigenous water sovereignty." },
+  "OH": { name:"Ohio", adm:"Mar 1, 1803 (17th)", cap:"Columbus", color:"var(--e1)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Ohio_Statehouse_Columbus.jpg/800px-Ohio_Statehouse_Columbus.jpg",
+          origin:"Shawnee, Miami, and Wyandot homelands; organized as the initial territory of the Northwest Ordinance of 1787.",
+          culture:"Manufacturing and rubber juggernaut; industrial powerhouse produced eight U.S. presidents and pioneer aviators.",
+          flash:"Treaty of Greenville (1795) and the 1970 Kent State anti-war shooting tragedy." },
+  "OK": { name:"Oklahoma", adm:"Nov 16, 1907 (46th)", cap:"Oklahoma City", color:"var(--e4)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Oklahoma_State_Capitol.jpg/800px-Oklahoma_State_Capitol.jpg",
+          origin:"Designated 'Indian Territory' for relocated tribes; opened to white settlement in dramatic 1889 Land Runs.",
+          culture:"Rich Native American tribal sovereignty; major petroleum drilling center; tragic site of early racial massacres.",
+          flash:"Tulsa Race Massacre (1921) in the Greenwood district and the Oklahoma City federal building bombing (1995)." },
+  "OR": { name:"Oregon", adm:"Feb 14, 1859 (33rd)", cap:"Salem", color:"var(--e2)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Crater_lake_oregon.jpg/800px-Crater_lake_oregon.jpg",
+          origin:"Chinook, Cayuse, and Klamath territories; explored by Lewis and Clark; terminal destination of the Oregon Trail.",
+          culture:"Admitted with a constitutional exclusion clause banning Black residency; transformed into a forestry and tech hub.",
+          flash:"The Great Migration over the Oregon Trail (1840s-1850s) and visionary environmental bottle bills." },
+  "PA": { name:"Pennsylvania", adm:"Dec 12, 1787 (2nd)", cap:"Harrisburg", color:"var(--e1)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Liberty_Bell_2008.jpg/800px-Liberty_Bell_2008.jpg",
+          origin:"Lenape and Susquehannock lands; founded in 1681 by Quaker William Penn as an experiment in religious tolerance.",
+          culture:"Cradle of the American Revolution (Independence Hall); world leader in coal mining, steel fabrication, and rail freight.",
+          flash:"Signing of the Declaration of Independence (1776), the U.S. Constitution (1787), and the Battle of Gettysburg (1863)." },
+  "RI": { name:"Rhode Island", adm:"May 29, 1790 (13th)", cap:"Providence", color:"var(--e1)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Rhode_Island_State_House.jpg/800px-Rhode_Island_State_House.jpg",
+          origin:"Narragansett and Wampanoag territories; founded in 1636 by religious dissident Roger Williams.",
+          culture:"Pioneered complete separation of church and state; major transatlantic slave trading port in Newport; Slater Mill textile pioneer.",
+          flash:"Last of the original thirteen colonies to ratify the Constitution after demanding a Bill of Rights." },
+  "SC": { name:"South Carolina", adm:"May 23, 1788 (8th)", cap:"Columbia", color:"var(--e1)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Fort_Sumter_Charleston_SC.jpg/800px-Fort_Sumter_Charleston_SC.jpg",
+          origin:"Catawba and Yamasee lands; established in 1663; economy built upon enslaved West African rice and indigo cultivation.",
+          culture:"Center of nullification doctrine and slaveocracy; Gullah Geechee coastal sea-island cultural preservation.",
+          flash:"First state to secede from the Union (Dec 20, 1860) and opening artillery bombardment on Fort Sumter (Apr 1861)." },
+  "SD": { name:"South Dakota", adm:"Nov 2, 1889 (40th)", cap:"Pierre", color:"var(--e3)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Mount_Rushmore_National_Memorial.jpg/800px-Mount_Rushmore_National_Memorial.jpg",
+          origin:"Great Sioux Nation (Lakota, Dakota) homeland; 1874 Black Hills gold discovery breached the 1868 Fort Laramie Treaty.",
+          culture:"Ranching and grain belt; tourism around the sacred Paha Sapa (Black Hills) and Badlands.",
+          flash:"Wounded Knee Massacre (1890) and the 1973 American Indian Movement occupation of Wounded Knee." },
+  "TN": { name:"Tennessee", adm:"Jun 1, 1796 (16th)", cap:"Nashville", color:"var(--e1)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Tennessee_State_Capitol.jpg/800px-Tennessee_State_Capitol.jpg",
+          origin:"Cherokee and Chickasaw homelands; partitioned from North Carolina; organized as the Southwest Territory.",
+          culture:"Appalachian mountain traditions contrasted with western plantation river basins; world capital of country and blues music.",
+          flash:"Ratification vote of the 19th Amendment giving women suffrage (1920) and the assassination of Dr. Martin Luther King Jr. (1968)." },
+  "TX": { name:"Texas", adm:"Dec 29, 1845 (28th)", cap:"Austin", color:"var(--e2)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/The_Alamo_San_Antonio_Texas.jpg/800px-The_Alamo_San_Antonio_Texas.jpg",
+          origin:"Caddo, Comanche, and Apache territories; Spanish mission province; Mexican state until the 1836 Texas Revolution.",
+          culture:"Nine years as an independent slaveholding republic; cattle ranching, Spindletop oil gusher (1901), and aerospace.",
+          flash:"Battle of the Alamo (1836) and Juneteenth military proclamation in Galveston (1865)." },
+  "UT": { name:"Utah", adm:"Jan 4, 1896 (45th)", cap:"Salt Lake City", color:"var(--e3)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Delicate_Arch_Arches_National_Park.jpg/800px-Delicate_Arch_Arches_National_Park.jpg",
+          origin:"Ute, Paiute, Goshute, and Shoshone lands; settled by Mormon pioneers fleeing persecution in 1847.",
+          culture:"Extensive desert irrigation engineering; statehood delayed half a century over religious practice of plural marriage.",
+          flash:"Driving of the Golden Spike at Promontory Summit completing the First Transcontinental Railroad (1869)." },
+  "VT": { name:"Vermont", adm:"Mar 4, 1791 (14th)", cap:"Montpelier", color:"var(--e1)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Vermont_State_House_Montpelier.jpg/800px-Vermont_State_House_Montpelier.jpg",
+          origin:"Abenaki homeland; contested between New York and New Hampshire; operated as an independent republic (1777-1791).",
+          culture:"First constitution to prohibit adult slavery and institute universal manhood suffrage; dairy and quarrying heritage.",
+          flash:"First new state admitted to the Union after the original thirteen (1791)." },
+  "VA": { name:"Virginia", adm:"Jun 25, 1788 (10th)", cap:"Richmond", color:"var(--e1)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Jamestown_settlement_reconstruction.jpg/800px-Jamestown_settlement_reconstruction.jpg",
+          origin:"Powhatan Paramount Chiefdom; first permanent English settlement in North America at Jamestown (1607).",
+          culture:"Cradle of eight U.S. presidents; political engine of the Revolution; heart and capital of the Confederacy.",
+          flash:"Surrender of Cornwallis at Yorktown (1781) and Robert E. Lee's surrender at Appomattox Court House (1865)." },
+  "WA": { name:"Washington", adm:"Nov 11, 1889 (42nd)", cap:"Olympia", color:"var(--e3)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Mount_Rainier_from_Tacoma.jpg/800px-Mount_Rainier_from_Tacoma.jpg",
+          origin:"Coast Salish, Yakama, and Spokane homelands; contested by British fur traders until the 1846 Oregon Treaty.",
+          culture:"Pacific Rim trade gateway; aircraft production (Boeing), software engineering (Microsoft), and global retail logistics.",
+          flash:"The Boldt Decision (1974) affirming indigenous fishing rights guaranteed in 19th-century treaties." },
+  "WV": { name:"West Virginia", adm:"Jun 20, 1863 (35th)", cap:"Charleston", color:"var(--e3)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/New_River_Gorge_Bridge_WV.jpg/800px-New_River_Gorge_Bridge_WV.jpg",
+          origin:"Moneton and Shawnee territories; partitioned from Virginia during the Civil War due to Unionist sentiment.",
+          culture:"Rugged Appalachian mountain topography; bituminous coal mining center and cradle of fierce labor union wars.",
+          flash:"Admitted by Lincoln's presidential proclamation during the Civil War; Battle of Blair Mountain labor clash (1921)." },
+  "WI": { name:"Wisconsin", adm:"May 29, 1848 (30th)", cap:"Madison", color:"var(--e2)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Wisconsin_State_Capitol.jpg/800px-Wisconsin_State_Capitol.jpg",
+          origin:"Menominee, Ho-Chunk, and Ojibwe lands; southwestern lead mining boom preceded extensive agricultural settlement.",
+          culture:"Dairy industry leader; birthplace of the Progressive political movement and social security legislation.",
+          flash:"Founding of the Republican Party in Ripon (1854) as an anti-slavery expansionist coalition." },
+  "WY": { name:"Wyoming", adm:"Jul 10, 1890 (44th)", cap:"Cheyenne", color:"var(--e3)",
+          img:"https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Grand_Teton_National_Park.jpg/800px-Grand_Teton_National_Park.jpg",
+          origin:"Shoshone, Arapaho, Crow, and Cheyenne lands; vast high-altitude plains traversed by western pioneer trails.",
+          culture:"Cattle ranching and energy extraction (coal, gas); known as the 'Equality State' for pioneering female suffrage.",
+          flash:"First territory and state to grant women full equal voting rights and right to hold office (1869)." }
+};
+
+// 12-column x 8-row Cartogram Layout
+const CARTOGRAM = [
+  ["AK",null,null,null,null,null,null,null,null,null,null,"ME"],
+  [null,null,"WA","ID","MT","ND","MN","IL","WI","MI","NY","MA"],
+  [null,null,"OR","NV","WY","SD","IA","IN","OH","PA","NJ","CT"],
+  [null,null,"CA","UT","CO","NE","MO","KY","WV","VA","MD","RI"],
+  [null,null,null,"AZ","NM","KS","AR","TN","NC","SC","DE",null],
+  [null,null,null,null,null,"OK","LA","MS","AL","GA",null,null],
+  ["HI",null,null,null,null,"TX",null,null,null,"FL",null,null],
+  [null,null,null,null,null,null,null,null,null,null,null,null]
+];
+
+/* =========================================================================
+   3. PEOPLING OF AMERICA DATASET
+   ========================================================================= */
+const MIGRATIONS = [
+  {
+    era: "Time Immemorial – 1500s",
+    title: "Indigenous Sovereign Nations",
+    color: "var(--e2)",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Cliff_Palace_Mesa_Verde.jpg/800px-Cliff_Palace_Mesa_Verde.jpg",
+    desc: "Hundreds of sovereign indigenous societies, complex agricultural trade networks, and confederacies (like the Haudenosaunee) flourished across North America for millennia before European contact.",
+    impact: "Estimated 5-10 million inhabitants north of the Rio Grande whose governance models, agricultural domestications (corn, squash, beans), and networks shaped North American geography."
+  },
+  {
+    era: "1607 – 1775",
+    title: "Colonial Settlers & Indentured Labor",
+    color: "var(--e1)",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Mayflower_in_Plymouth_Harbor%2C_by_William_Halsall_%281882%29.jpg/800px-Mayflower_in_Plymouth_Harbor%2C_by_William_Halsall_%281882%29.jpg",
+    desc: "Over half of all European arrivals in the 17th and 18th centuries came under contracts of indentured servitude, working alongside English, Scots-Irish, and German religious and economic settlers.",
+    impact: "Formed the foundational Anglo-Protestant legal framework, property tenure systems, and localized township governance that sparked the Revolution."
+  },
+  {
+    era: "1501 – 1867",
+    title: "Forced African Diaspora (Slave Trade)",
+    color: "var(--e4)",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Slave_Ship_Map_Brookes.jpg/800px-Slave_Ship_Map_Brookes.jpg",
+    desc: "Millions of captive Africans were violently displaced across the Atlantic Ocean. Over 400,000 disembarked directly in mainland North America, generating immense agricultural and financial wealth.",
+    impact: "Built the southern agrarian economy, financed Northern manufacturing and shipping, and forged an enduring African American culture across music, cuisine, language, and spiritual life."
+  },
+  {
+    era: "1880 – 1924",
+    title: "Industrial & Ellis Island Immigration",
+    color: "var(--e3)",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Ellis_island_1902-1913.jpg/800px-Ellis_island_1902-1913.jpg",
+    desc: "Over 20 million Southern and Eastern Europeans (Italians, Polish, Russian Jews, Greeks) along with Asian migrants at Angel Island entered American industrial cities to power manufacturing lines.",
+    impact: "Fueled rapid urbanization, the rise of the American labor union movement, and cultural pluralism, provoking the restrictive 1924 National Origins Act."
+  },
+  {
+    era: "1916 – 1970",
+    title: "The Great Migration",
+    color: "var(--e0)",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Chicago_Skyline_view.jpg/800px-Chicago_Skyline_view.jpg",
+    desc: "Six million African Americans fled state-sanctioned Jim Crow violence, lynching, and economic disenfranchisement in the rural South, relocating to Chicago, Detroit, New York, and Los Angeles.",
+    impact: "Radically reshaped northern urban politics, birthed the Harlem Renaissance and Chicago Blues, and forged the political organizing base of the Civil Rights movement."
+  },
+  {
+    era: "1965 – Present",
+    title: "Modern Global Pluralism",
+    color: "var(--e5)",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/GoldenGateBridge-001.jpg/800px-GoldenGateBridge-001.jpg",
+    desc: "The landmark Hart-Celler Immigration and Nationality Act of 1965 abolished racial national-origin quotas, opening legal immigration paths for millions from Latin America, Asia, Africa, and the Caribbean.",
+    impact: "Transformed America into a truly multi-ethnic superpower, driving technological innovation, service economies, and suburban diversification."
+  }
+];
+
+/* =========================================================================
+   4. TRANSATLANTIC EMPIRES DATASET
+   ========================================================================= */
+const NATIONS_DATA = {
+  "pt": {
+    title: "Portugal & Brazil",
+    embarked: "5,848,000",
+    disembarked: "5,096,000",
+    share: "46.7%",
+    abolition: "1888 (Brazil's Lei Áurea)",
+    text: "Portuguese merchants established the very first transatlantic voyages in the early 1500s. Operating out of fortified depots in Luanda and Benguela, Portuguese and Brazilian captains transported nearly half of all enslaved Africans to the brutal sugar estates and gold mines of Brazil."
+  },
+  "gb": {
+    title: "Great Britain",
+    embarked: "3,259,000",
+    disembarked: "2,714,000",
+    share: "26.1%",
+    abolition: "1807 (Trade) / 1833 (Colonial Slavery)",
+    text: "Operating out of Liverpool and Bristol, British merchant fleets organized the infamous 'Triangular Trade.' They supplied enslaved laborers to Caribbean sugar islands like Jamaica and Barbados, as well as mainland North American colonies like Virginia and South Carolina."
+  },
+  "fr": {
+    title: "France",
+    embarked: "1,381,000",
+    disembarked: "1,160,000",
+    share: "11.0%",
+    abolition: "1794 (Haitian Rev.) / 1848 (Permanent)",
+    text: "French merchants in Nantes and Bordeaux enriched the metropole by supplying Saint-Domingue (modern-day Haiti), the most brutally lucrative sugar colony on earth, until enslaved workers rose in the victorious Haitian Revolution (1791–1804)."
+  },
+  "es": {
+    title: "Spain & Cuba",
+    embarked: "1,061,000",
+    disembarked: "888,000",
+    share: "8.5%",
+    abolition: "1886 (Cuba)",
+    text: "Spain relied on third-party monopoly contracts ('asientos') to supply its mines and estates. In the 19th century, Spanish colonial Cuba expanded into a massive sugar slave society, continuing illegal voyages long after international treaties barred the trade."
+  },
+  "us": {
+    title: "United States",
+    embarked: "305,000",
+    disembarked: "254,000",
+    share: "2.4% (Direct Atlantic Arrivals)",
+    abolition: "1808 (Atlantic Imports) / 1865 (Domestic)",
+    text: "Although direct transatlantic imports represented roughly 400,000 arrivals (primarily through Charleston, SC), natural population growth and a massive internal domestic slave trade forcibly sold over one million enslaved people from the Upper South into the Deep South's cotton belt."
+  }
+};
+
+/* =========================================================================
+   5. CONTROLLERS & ENGINE
+   ========================================================================= */
+const ERA_COLORS = ["var(--e0)", "var(--e1)", "var(--e2)", "var(--e3)", "var(--e4)", "var(--e5)"];
+
+// Render Timeline
+function renderTimeline(filterCat = "all", searchTerm = "") {
+  const track = document.getElementById("track");
+  track.innerHTML = "";
+  let lastEra = -1;
+
+  const filtered = EVENTS.filter(ev => {
+    const matchCat = (filterCat === "all" || ev.cat === filterCat);
+    const q = searchTerm.toLowerCase();
+    const matchSearch = !q || ev.label.toLowerCase().includes(q) ||
+                        ev.year.includes(q) ||
+                        ev.story.toLowerCase().includes(q) ||
+                        ev.actors.toLowerCase().includes(q);
+    return matchCat && matchSearch;
+  });
+
+  if (filtered.length === 0) {
+    track.innerHTML = `<div style="padding:48px;color:var(--mut);font-style:italic">No archival records match your filter criteria. Try another keyword.</div>`;
+    return;
+  }
+
+  filtered.forEach((ev, idx) => {
+    if (ev.era !== lastEra) {
+      const sep = document.createElement("div");
+      sep.className = "era-sep";
+      sep.style.setProperty("--c", ERA_COLORS[ev.era]);
+      const eraNames = ["Colonial Era", "Founding Republic", "Civil War & Union", "Gilded Empire", "World Wars & Cold War", "Contemporary Era"];
+      sep.textContent = eraNames[ev.era];
+      track.appendChild(sep);
+      lastEra = ev.era;
+    }
+
+    const item = document.createElement("button");
+    item.className = `item ${ev.shape} ${idx % 2 === 0 ? "up" : "down"}`;
+    item.style.setProperty("--c", ERA_COLORS[ev.era]);
+    item.setAttribute("aria-label", `${ev.year}: ${ev.label}`);
+
+    item.innerHTML = `
+      <div class="lbl">${ev.label}</div>
+      <div class="mid"><div class="dot">✦</div></div>
+      <div class="yr">${ev.year}</div>
+    `;
+
+    item.addEventListener("click", () => openDrawer(ev));
+    item.addEventListener("mouseenter", (e) => showTip(e, `<strong>${ev.year}</strong>: ${ev.label}`));
+    item.addEventListener("mouseleave", hideTip);
+
+    track.appendChild(item);
+  });
+}
+
+// Render Cartogram
+function renderCartogram() {
+  const grid = document.getElementById("grid");
+  grid.innerHTML = "";
+
+  CARTOGRAM.forEach(row => {
+    row.forEach(code => {
+      if (!code) {
+        const empty = document.createElement("div");
+        grid.appendChild(empty);
+      } else {
+        const st = STATES_DATA[code];
+        const btn = document.createElement("button");
+        btn.className = "st";
+        btn.style.setProperty("--c", st.color);
+        btn.textContent = code;
+        btn.setAttribute("aria-label", st.name);
+
+        btn.addEventListener("click", () => inspectState(code, btn));
+        btn.addEventListener("mouseenter", (e) => showTip(e, `<strong>${st.name}</strong> (${st.adm.split(' ')[0]})`));
+        btn.addEventListener("mouseleave", hideTip);
+
+        grid.appendChild(btn);
+      }
+    });
+  });
+}
+
+function inspectState(code, btn) {
+  document.querySelectorAll(".st").forEach(b => b.classList.remove("on"));
+  if (btn) btn.classList.add("on");
+
+  const st = STATES_DATA[code];
+  const insp = document.getElementById("stateInspector");
+  insp.style.borderTopColor = st.color;
+
+  document.getElementById("stName").textContent = st.name;
+  document.getElementById("stMeta").textContent = `Admitted: ${st.adm} • Capital: ${st.cap}`;
+  document.getElementById("stImg").src = st.img;
+  document.getElementById("stImg").alt = `${st.name} Historic Landscape`;
+  document.getElementById("stOrigin").textContent = st.origin;
+  document.getElementById("stCulture").textContent = st.culture;
+  document.getElementById("stFlashpoint").textContent = st.flash;
+}
+
+// Render Migration Cards
+function renderMigrations() {
+  const container = document.getElementById("migrationGrid");
+  container.innerHTML = "";
+
+  MIGRATIONS.forEach(m => {
+    const card = document.createElement("article");
+    card.className = "mig-card";
+    card.style.setProperty("--c", m.color);
+
+    card.innerHTML = `
+      <img class="mig-img" src="${m.img}" alt="${m.title}" loading="lazy">
+      <div class="mig-body">
+        <div class="mig-era">${m.era}</div>
+        <h3>${m.title}</h3>
+        <p>${m.desc}</p>
+        <div class="mig-impact-box">
+          <strong>Historical Impact:</strong> ${m.impact}
+        </div>
+        <span class="mig-btn">Examine Migration Records →</span>
+      </div>
+    `;
+
+    card.addEventListener("click", () => {
+      openDrawer({
+        era: 0,
+        year: m.era,
+        label: m.title,
+        img: m.img,
+        caption: `Archival representation of: ${m.title}`,
+        sensory: "The scent of ocean canvas, cedar campfires, and crowded railway stations as families pack heirlooms into wooden chests.",
+        actors: "Pioneers, refugees, migrant laborers, and indigenous defenders",
+        place: "Continental Migration Corridors",
+        quote: m.desc,
+        cite: `Curatorial Historical Note on ${m.title}`,
+        story: `${m.desc} ${m.impact}`,
+        legacy: "Transformed American demographic diversity, urban structures, regional cuisine, music, and voting alignments."
+      });
+    });
+
+    container.appendChild(card);
+  });
+}
+
+// Drawer Controller
+function openDrawer(data) {
+  const drawer = document.getElementById("drawer");
+  const backdrop = document.getElementById("backdrop");
+
+  drawer.style.setProperty("--dc", ERA_COLORS[data.era] || "var(--gold)");
+  document.getElementById("drawerKicker").textContent = `Archive Record • ${data.year}`;
+  document.getElementById("drawerTitle").textContent = data.label;
+  document.getElementById("drawerImg").src = data.img;
+  document.getElementById("drawerCaption").textContent = data.caption || "Archival photo print, National Archives / Wikimedia Commons.";
+  document.getElementById("drawerSensory").textContent = data.sensory || "Ambient street sounds of horse hooves, steam engines, and distant public rallies.";
+  document.getElementById("drawerActors").textContent = data.actors || "Citizens, leaders, and eyewitnesses";
+  document.getElementById("drawerPlace").textContent = data.place || "United States";
+  document.getElementById("drawerQuote").textContent = `"${data.quote}"`;
+  document.getElementById("drawerCite").textContent = `— ${data.cite}`;
+  document.getElementById("drawerStory").textContent = data.story;
+  document.getElementById("drawerLegacy").textContent = data.legacy;
+
+  drawer.classList.add("show");
+  backdrop.classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+
+function closeDrawer() {
+  document.getElementById("drawer").classList.remove("show");
+  document.getElementById("backdrop").classList.remove("show");
+  document.body.style.overflow = "";
+}
+
+// Tooltip Helpers
+const tip = document.getElementById("tip");
+function showTip(e, html) {
+  tip.innerHTML = html;
+  tip.classList.add("show");
+  moveTip(e);
+}
+function moveTip(e) {
+  tip.style.transform = `translate(${e.clientX + 14}px, ${e.clientY + 14}px)`;
+}
+function hideTip() {
+  tip.classList.remove("show");
+}
+window.addEventListener("mousemove", (e) => {
+  if (tip.classList.contains("show")) moveTip(e);
+});
+
+// Spotlight Controller
+function setSpotlight(eventObj) {
+  document.getElementById("spText").textContent = `${eventObj.year}: ${eventObj.label}`;
+  document.getElementById("spSub").textContent = eventObj.story.slice(0, 155) + "...";
+  document.getElementById("spBtn").onclick = () => openDrawer(eventObj);
+}
+
+// Audio Simulation
+let isAudioPlaying = false;
+document.getElementById("audioToggle").addEventListener("click", function() {
+  isAudioPlaying = !isAudioPlaying;
+  this.textContent = isAudioPlaying ? "❚❚" : "▶";
+  this.style.background = isAudioPlaying ? "var(--gold)" : "var(--dc, var(--wine))";
+  document.getElementById("audioMeta").textContent = isAudioPlaying 
+    ? "Playing digitized archival recording (simulated soundscape)..." 
+    : "Archival public domain restoration";
+});
+
+// Event Listeners for Filters & UI
+document.querySelectorAll(".chip").forEach(c => {
+  c.addEventListener("click", () => {
+    document.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", "false"));
+    c.setAttribute("aria-pressed", "true");
+    renderTimeline(c.dataset.cat, document.getElementById("q").value);
+  });
+});
+
+document.getElementById("q").addEventListener("input", (e) => {
+  const activeChip = document.querySelector(".chip[aria-pressed='true']");
+  renderTimeline(activeChip ? activeChip.dataset.cat : "all", e.target.value);
+});
+
+document.querySelectorAll(".ejump").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const eraIdx = parseInt(btn.dataset.era);
+    const seps = document.querySelectorAll(".era-sep");
+    if (seps[eraIdx]) {
+      seps[eraIdx].scrollIntoView({ behavior: "smooth", inline: "start" });
+    }
+  });
+});
+
+document.getElementById("prevTrack").addEventListener("click", () => {
+  document.getElementById("sc").scrollBy({ left: -420, behavior: "smooth" });
+});
+document.getElementById("nextTrack").addEventListener("click", () => {
+  document.getElementById("sc").scrollBy({ left: 420, behavior: "smooth" });
+});
+
+// Slave Trade Nation Selector
+document.querySelectorAll(".nat-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".nat-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const d = NATIONS_DATA[btn.dataset.nat];
+    document.getElementById("natTitle").textContent = d.title;
+    document.getElementById("natEmb").textContent = d.embarked;
+    document.getElementById("natDis").textContent = d.disembarked;
+    document.getElementById("natShare").textContent = d.share;
+    document.getElementById("natAbol").textContent = d.abolition;
+    document.getElementById("natText").textContent = d.text;
+  });
+});
+
+// Map Tooltips
+document.querySelectorAll(".port-dot").forEach(dot => {
+  dot.addEventListener("mouseenter", (e) => showTip(e, `<strong>${dot.dataset.port}</strong><br>${dot.dataset.info}`));
+  dot.addEventListener("mouseleave", hideTip);
+});
+
+document.querySelectorAll(".route-line").forEach(r => {
+  r.addEventListener("mouseenter", (e) => {
+    const labels = {
+      "caribbean": "Middle Passage to Caribbean Sugar Plantations (British/French Fleets)",
+      "na": "Middle Passage to Charleston & Chesapeake (Tobacco & Rice Estates)",
+      "brazil": "South Atlantic Route from Angola to Rio and Bahia (4.9M Captives)",
+      "outward": "Outward Passage: European Manufactured Guns & Textiles to African Depots"
+    };
+    showTip(e, labels[r.dataset.route] || "Transatlantic Voyage Route");
+  });
+  r.addEventListener("mouseleave", hideTip);
+});
+
+// Spotlight Randomizer
+document.getElementById("spRandom").addEventListener("click", () => {
+  const rand = EVENTS[Math.floor(Math.random() * EVENTS.length)];
+  setSpotlight(rand);
+});
+
+// Theme Toggle
+document.getElementById("themeBtn").addEventListener("click", () => {
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  if (isDark) {
+    document.documentElement.removeAttribute("data-theme");
+    localStorage.setItem("theme", "light");
+  } else {
+    document.documentElement.setAttribute("data-theme", "dark");
+    localStorage.setItem("theme", "dark");
+  }
+});
+
+// Drawer Close Handlers
+document.getElementById("drawerClose").addEventListener("click", closeDrawer);
+document.getElementById("backdrop").addEventListener("click", closeDrawer);
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeDrawer();
+});
+
+// INITIALIZE EXHIBITION
+window.addEventListener("DOMContentLoaded", () => {
+  if (localStorage.getItem("theme") === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+  }
+  renderTimeline();
+  renderCartogram();
+  renderMigrations();
+  setSpotlight(EVENTS[7]); // Default to Gettysburg
+  inspectState("DE", document.querySelector(".st")); // Default to Delaware
+});
+</script>
+</body>
+</html>
